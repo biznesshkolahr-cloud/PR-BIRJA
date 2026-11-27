@@ -70,7 +70,7 @@
       newTask: 'Yangi topshiriq', editTask: 'Topshiriqni tahrirlash', titleUz: 'Nomi (o‘zbekcha)', titleRu: 'Nomi (ruscha)',
       descUz: 'Talablar (o‘zbekcha)', descRu: 'Talablar (ruscha)', platform: 'Platforma',
       pointsLabel: 'Ball', slotsLabel: 'Joylar soni', create: 'Topshiriq qo‘shish', save: 'Saqlash', cancel: 'Bekor qilish',
-      created: 'Topshiriq qo‘shildi', saved: 'Saqlandi', deleted: 'O‘chirildi',
+      created: 'Topshiriq qo‘shildi', pCreated: 'Mahsulot qo‘shildi', saved: 'Saqlandi', deleted: 'O‘chirildi',
       allTasks: 'Barcha topshiriqlar', hide: 'Yashirish', show: 'Faollashtirish', hidden: 'Yashirilgan', edit: 'Tahrirlash', del: 'O‘chirish',
       confirmDelete: 'Topshiriqni o‘chirasizmi?',
       membersTitle: 'Frilanserlar', searchPh: 'Ism yoki @username', friends: 'do‘st', invitedBy: 'Taklif qilgan',
@@ -82,6 +82,40 @@
       refTreeTitle: 'Referallar: kim kimni taklif qilgan', noRefs: 'Hali referal orqali hech kim kelmagan',
       bcTitle: 'Barcha frilanserlarga e’lon', bcLead: 'Xabar bot orqali har bir foydalanuvchiga yuboriladi.', bcPh: 'Xabar matni…',
       bcSend: 'Yuborish', bcConfirm: 'E’lon barcha foydalanuvchilarga yuborilsinmi?', bcDone: (s, t) => `${s} / ${t} ta odamga yuborildi`,
+      // Do'kon, Pro, Kutubxona
+      nav_market: 'Do‘kon', marketTitle: 'Do‘kon', mk_pro: 'Muller Pro', mk_library: 'Kutubxona', mk_shop: 'Mahsulotlar',
+      som: 'so‘m', perMonth: '/ oy', perYear: '/ yil', free: 'Bepul', proFree: 'Pro uchun bepul',
+      proActive: (d) => `Pro faol: ${d} gacha`, proNot: 'Siz hali Pro emassiz', proLead: 'HR mutaxassislar va frilanserlar uchun yopiq imkoniyatlar',
+      proBenefits: [
+        ['Hujjat shablonlari kutubxonasi', 'Buyruqlar, shartnomalar, lokal hujjatlar — doimiy yangilanadi'],
+        ['Qonunchilik yangiliklari', 'Haftalik qisqa sharh va izohlar'],
+        ['HR audit chek-listlari', 'Tekshiruvga tayyorlanish uchun'],
+        ['Yopiq hamjamiyat', 'Oyiga bitta jonli savol-javob'],
+        ['Kurslarga chegirma', 'Do‘kondagi kurslarga maxsus narx'],
+        ['Frilanserlar uchun +5% ball', 'Har bir tasdiqlangan ishga qo‘shimcha'],
+      ],
+      planMonth: '1 oy', planYear: '1 yil', saveYear: (p) => `${p}% tejaysiz`, getPro: 'Pro’ga yozilish', extendPro: 'Pro’ni uzaytirish',
+      bannerTitle: 'Muller Pro', bannerText: 'Shablonlar, chek-listlar va +5% ball', bannerBtn: 'Batafsil',
+      open: 'Ochish', get: 'Olish', orderSent: 'Ariza yuborilgan', noFile: 'Fayl hali qo‘shilmagan',
+      noLibrary: 'Kutubxona hozircha bo‘sh', noShop: 'Mahsulotlar hozircha yo‘q',
+      orderTitle: 'Ariza qoldirish', orderLead: 'Hozircha to‘lov ilova orqali emas. Ariza qoldiring, admin siz bilan bog‘lanib, to‘lov va olish tartibini aytadi.',
+      phone: 'Telefon raqamingiz', phonePh: '+998 90 123 45 67', orderNote: 'Izoh (ixtiyoriy)', sendOrder: 'Ariza yuborish',
+      orderOk: 'Ariza qabul qilindi! Admin tez orada bog‘lanadi.', total: 'Summa',
+      m_rating: 'Reyting', m_rating_sub: 'Oyning eng faol frilanserlari',
+      // Admin: arizalar, mahsulotlar
+      a_orders: 'Arizalar', a_products: 'Mahsulotlar', ordersNew: 'Yangi arizalar', ordersOld: 'Ko‘rib chiqilgan', noOrders: 'Yangi ariza yo‘q',
+      orderDone: 'Bajarildi', orderCancel: 'Bekor qilish', confirmDone: 'Ariza bajarildi deb belgilansinmi? Pro yoki mahsulot foydalanuvchiga ochiladi.',
+      doneOk: 'Bajarildi, foydalanuvchiga xabar yuborildi', canceledOk: 'Bekor qilindi', st_done: 'Bajarilgan', st_canceled: 'Bekor qilingan', st_new: 'Yangi',
+      newProduct: 'Yangi mahsulot', editProduct: 'Mahsulotni tahrirlash', pKind: 'Bo‘lim', pCategory: 'Kategoriya',
+      pPrice: 'Narx (so‘m, 0 = bepul)', pProFree: 'Pro a’zolarga bepul', pFile: 'Fayl yoki kurs havolasi (Google Drive va h.k.)',
+      pFileHint: 'Havola faqat bepul bo‘lsa, Pro a’zoga yoki ariza bajarilgandan keyin ko‘rinadi.',
+      allProducts: 'Barcha mahsulotlar', confirmDeleteP: 'Mahsulotni o‘chirasizmi?',
+      proPrices: 'Pro narxlari', priceMonth: 'Oylik narx (so‘m)', priceYear: 'Yillik narx (so‘m)',
+      st_pro: 'Faol Pro a’zolar', st_orders_new: 'Yangi arizalar', st_orders_done: 'Bajarilgan arizalar', st_orders_sum: 'Bajarilgan summa (so‘m)', st_products: 'Faol mahsulotlar',
+      a_sales: 'Savdo',
+      err_PHONE: 'Telefon raqamini to‘g‘ri kiriting', err_ORDER_EXISTS: 'Bu bo‘yicha arizangiz allaqachon bor',
+      err_FREE: 'Bu mahsulot bepul — shunchaki oching', err_OWNED: 'Bu mahsulot sizda allaqachon bor',
+      err_HAS_ORDERS: 'Bu mahsulotga arizalar bor. O‘chirib bo‘lmaydi, yashiring.', err_NOT_FOUND: 'Topilmadi',
       openInTg: 'Bu ilovani Telegram bot orqali oching.',
       err_BAD_URL: 'Havola https:// bilan boshlanishi kerak', err_SLOTS_FULL: 'Joylar tugagan',
       err_ALREADY: 'Siz bu topshiriqqa allaqachon yuborgansiz', err_INACTIVE: 'Topshiriq yopilgan',
@@ -148,7 +182,7 @@
       newTask: 'Новое задание', editTask: 'Редактировать задание', titleUz: 'Название (узб.)', titleRu: 'Название (рус.)',
       descUz: 'Требования (узб.)', descRu: 'Требования (рус.)', platform: 'Платформа',
       pointsLabel: 'Баллы', slotsLabel: 'Кол-во мест', create: 'Добавить задание', save: 'Сохранить', cancel: 'Отмена',
-      created: 'Задание добавлено', saved: 'Сохранено', deleted: 'Удалено',
+      created: 'Задание добавлено', pCreated: 'Товар добавлен', saved: 'Сохранено', deleted: 'Удалено',
       allTasks: 'Все задания', hide: 'Скрыть', show: 'Включить', hidden: 'Скрыто', edit: 'Изменить', del: 'Удалить',
       confirmDelete: 'Удалить задание?',
       membersTitle: 'Фрилансеры', searchPh: 'Имя или @username', friends: 'друзей', invitedBy: 'Пригласил(а)',
@@ -160,6 +194,38 @@
       refTreeTitle: 'Рефералы: кто кого пригласил', noRefs: 'По реферальным ссылкам пока никто не пришёл',
       bcTitle: 'Рассылка всем фрилансерам', bcLead: 'Сообщение будет отправлено каждому пользователю через бота.', bcPh: 'Текст сообщения…',
       bcSend: 'Отправить', bcConfirm: 'Отправить рассылку всем пользователям?', bcDone: (s, t) => `Отправлено ${s} из ${t}`,
+      nav_market: 'Магазин', marketTitle: 'Магазин', mk_pro: 'Muller Pro', mk_library: 'Библиотека', mk_shop: 'Товары',
+      som: 'сум', perMonth: '/ мес', perYear: '/ год', free: 'Бесплатно', proFree: 'Бесплатно для Pro',
+      proActive: (d) => `Pro активен до ${d}`, proNot: 'У вас пока нет Pro', proLead: 'Закрытые возможности для HR-специалистов и фрилансеров',
+      proBenefits: [
+        ['Библиотека шаблонов документов', 'Приказы, договоры, локальные акты — постоянно обновляется'],
+        ['Новости законодательства', 'Еженедельный краткий обзор с комментариями'],
+        ['Чек-листы HR-аудита', 'Для подготовки к проверкам'],
+        ['Закрытое сообщество', 'Раз в месяц живой Q&A'],
+        ['Скидка на курсы', 'Специальная цена на курсы в магазине'],
+        ['+5% баллов для фрилансеров', 'К каждой принятой работе'],
+      ],
+      planMonth: '1 месяц', planYear: '1 год', saveYear: (p) => `экономия ${p}%`, getPro: 'Оформить Pro', extendPro: 'Продлить Pro',
+      bannerTitle: 'Muller Pro', bannerText: 'Шаблоны, чек-листы и +5% баллов', bannerBtn: 'Подробнее',
+      open: 'Открыть', get: 'Получить', orderSent: 'Заявка отправлена', noFile: 'Файл ещё не добавлен',
+      noLibrary: 'Библиотека пока пуста', noShop: 'Товаров пока нет',
+      orderTitle: 'Оставить заявку', orderLead: 'Оплата через приложение пока недоступна. Оставьте заявку — админ свяжется с вами и расскажет, как оплатить и получить.',
+      phone: 'Ваш номер телефона', phonePh: '+998 90 123 45 67', orderNote: 'Комментарий (необязательно)', sendOrder: 'Отправить заявку',
+      orderOk: 'Заявка принята! Админ скоро свяжется.', total: 'Сумма',
+      m_rating: 'Рейтинг', m_rating_sub: 'Самые активные фрилансеры месяца',
+      a_orders: 'Заявки', a_products: 'Товары', ordersNew: 'Новые заявки', ordersOld: 'Обработанные', noOrders: 'Новых заявок нет',
+      orderDone: 'Выполнено', orderCancel: 'Отменить', confirmDone: 'Отметить заявку как выполненную? Pro или товар откроется пользователю.',
+      doneOk: 'Выполнено, пользователь уведомлён', canceledOk: 'Отменено', st_done: 'Выполнено', st_canceled: 'Отменено', st_new: 'Новая',
+      newProduct: 'Новый товар', editProduct: 'Редактировать товар', pKind: 'Раздел', pCategory: 'Категория',
+      pPrice: 'Цена (сум, 0 = бесплатно)', pProFree: 'Бесплатно для Pro', pFile: 'Ссылка на файл или курс (Google Drive и т.п.)',
+      pFileHint: 'Ссылка видна только если товар бесплатный, у Pro-участника или после выполнения заявки.',
+      allProducts: 'Все товары', confirmDeleteP: 'Удалить товар?',
+      proPrices: 'Цены Pro', priceMonth: 'Цена за месяц (сум)', priceYear: 'Цена за год (сум)',
+      st_pro: 'Активные Pro', st_orders_new: 'Новые заявки', st_orders_done: 'Выполненные заявки', st_orders_sum: 'Сумма выполненных (сум)', st_products: 'Активные товары',
+      a_sales: 'Продажи',
+      err_PHONE: 'Введите корректный номер телефона', err_ORDER_EXISTS: 'У вас уже есть заявка на это',
+      err_FREE: 'Этот товар бесплатный — просто откройте', err_OWNED: 'Этот товар у вас уже есть',
+      err_HAS_ORDERS: 'По товару есть заявки. Удалить нельзя — скройте его.', err_NOT_FOUND: 'Не найдено',
       openInTg: 'Откройте это приложение через Telegram-бота.',
       err_BAD_URL: 'Ссылка должна начинаться с https://', err_SLOTS_FULL: 'Места закончились',
       err_ALREADY: 'Вы уже отправили работу по этому заданию', err_INACTIVE: 'Задание закрыто',
@@ -191,6 +257,11 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    bag: '<path d="M5 8h14l-1 12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    book: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+    crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
   };
   const icon = (name, size) => `<svg width="${size || 20}" height="${size || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
 
@@ -199,8 +270,12 @@
     lang: 'uz', me: null, isAdmin: false, botUsername: '', adminUsername: '',
     tab: 'home', page: null, openTask: null, filter: 'all', mineFilter: 'all',
     tasks: [], subs: [], rating: null, profile: null, suggestions: [],
-    adminSec: 'review', admin: { pending: null, tasks: [], members: [], stats: null }, editTaskId: null, memberQuery: '',
+    adminSec: 'review', admin: { pending: null, tasks: [], members: [], stats: null, orders: null, products: [], settings: null },
+    editTaskId: null, editProductId: null, memberQuery: '',
+    marketSec: 'pro', market: null, orderDraft: null,
   };
+  const isProMe = () => !!(S.me && S.me.pro_until && new Date(S.me.pro_until) > new Date());
+  const money = (n) => `${fmt(n)} ${t('som')}`;
 
   const t = (k) => {
     const v = I18N[S.lang][k];
@@ -270,12 +345,21 @@
     mine: loadTasks,
     rating: async () => { S.rating = await api('rating'); },
     profile: async () => { const r = await Promise.all([loadTasks(), api('profile')]); S.profile = r[1]; },
+    market: loadMarket,
     admin: () => loadAdminSec(),
   };
+  async function loadMarket() {
+    S.market = await api('market');
+    if (S.me) S.me.pro_until = S.market.pro_until;
+  }
   async function loadAdminSec() {
     const sec = S.adminSec;
     if (sec === 'review') S.admin.pending = await api('adminPending');
-    else if (sec === 'tasks') S.admin.tasks = await api('adminTasks');
+    else if (sec === 'orders') S.admin.orders = await api('adminOrders');
+    else if (sec === 'products') {
+      const r = await Promise.all([api('adminProducts'), api('adminSettings')]);
+      S.admin.products = r[0]; S.admin.settings = r[1];
+    } else if (sec === 'tasks') S.admin.tasks = await api('adminTasks');
     else if (sec === 'members') S.admin.members = await api('adminMembers');
     else if (sec === 'stats') {
       const r = await Promise.all([api('adminStats'), api('adminMembers')]);
@@ -337,7 +421,13 @@
             ${sub ? statusBadge(sub.status) : ''}</div></button>`;
     }).join('')}</div>` : empty('inbox', S.tasks.length ? t('noTasksFilter') : t('noTasks'));
 
-    return head + hero + chips + `<div class="section">${esc(t('newTasks'))}<small>${list.length}</small></div>` + cards;
+    const banner = isProMe() ? '' : `<button class="card promo" data-act="goPro">
+        <span class="menu-icon promo-icon">${icon('crown')}</span>
+        <span class="menu-text"><b>${esc(t('bannerTitle'))}</b><span>${esc(t('bannerText'))}</span></span>
+        <span class="chev">${icon('chev', 18)}</span></button>`;
+
+    return head + hero + (banner ? `<div style="margin-top:12px">${banner}</div>` : '') + chips
+      + `<div class="section">${esc(t('newTasks'))}<small>${list.length}</small></div>` + cards;
   }
 
   // ---------- Topshiriq sahifasi ----------
@@ -435,7 +525,10 @@
         <div class="divider"></div>
         <div class="row muted"><span>${esc(l.next ? t('toNext')(t('lvl_' + l.next), l.need) : t('maxLevel'))}</span></div>
         <div class="progress"><div style="width:${Math.round(l.progress * 100)}%"></div></div>
-        <div class="muted">${esc(t('bonusLine')(l.pct))}</div></div>`;
+        <div class="muted">${esc(t('bonusLine')(l.pct))}</div>
+        ${isProMe()
+          ? `<div class="info-box">${icon('crown', 16)}<span>${esc(t('proActive')(fmtDate(S.me.pro_until)))}</span></div>`
+          : `<button class="btn ghost small" data-act="goPro">${icon('crown', 16)}${esc(t('getPro'))}</button>`}</div>`;
     const tiles = `<div class="grid3" style="margin-top:12px">
         <div class="tile"><b>${fmt(me.points)}</b><span>${esc(t('points'))}</span></div>
         <div class="tile"><b>${fmt(me.approved_count)}</b><span>${esc(t('approvedCnt'))}</span></div>
@@ -444,6 +537,7 @@
         <span class="menu-icon">${icon(ic)}</span><span class="menu-text"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
         <span class="chev">${icon('chev', 18)}</span></button>`;
     const menu = `<div class="menu" style="margin-top:12px">
+        ${item('rating', 'trophy', t('m_rating'), t('m_rating_sub'))}
         ${item('referral', 'gift', t('m_ref'), `${t('m_ref_sub')} · ${p.friends.length} ${t('friends')}`)}
         ${item('suggest', 'bulb', t('m_sugg'), t('m_sugg_sub'))}
         ${item('help', 'help', t('m_help'), t('m_help_sub'))}</div>`;
@@ -513,14 +607,94 @@
       ${S.adminUsername ? `<button class="btn block" data-act="contact">${icon('send', 18)}${esc(t('contactAdmin'))}</button>` : ''}</div>`;
   }
 
+  // ---------- Do'kon: Pro, Kutubxona, Mahsulotlar ----------
+  function viewMarket() {
+    const secs = [['pro', 'crown'], ['library', 'book'], ['shop', 'bag']];
+    const seg = `<div class="seg">${secs.map(([k, ic]) => `<button data-act="marketSec" data-v="${k}" class="${S.marketSec === k ? 'on' : ''}">
+      <span class="row-start" style="gap:6px;justify-content:center">${icon(ic, 16)}${esc(t('mk_' + k))}</span></button>`).join('')}</div>`;
+    const head = viewTop(t('marketTitle'));
+    if (!S.market) return head + seg + '<div class="splash"><div class="spinner"></div></div>';
+    let body;
+    if (S.marketSec === 'pro') body = viewPro();
+    else body = viewProducts(S.marketSec);
+    return head + seg + `<div style="margin-top:14px">${body}</div>`;
+  }
+
+  function viewPro() {
+    const m = S.market;
+    const pro = m.pro;
+    const pending = m.orders.find((o) => o.kind === 'pro');
+    const s = m.settings || {};
+    const save = s.pro_month > 0 && s.pro_year > 0 ? Math.round((1 - s.pro_year / (s.pro_month * 12)) * 100) : 0;
+    const plan = (key, price, per, extra) => `<button class="card plan" data-act="order" data-kind="pro" data-plan="${key}" ${pending ? 'disabled' : ''}>
+        <div class="row"><b style="font-size:16px">${esc(t(key === 'year' ? 'planYear' : 'planMonth'))}</b>${extra ? `<span class="badge approved">${esc(extra)}</span>` : ''}</div>
+        <div><span class="price">${fmt(price)}</span> <span class="muted">${esc(t('som'))} ${esc(per)}</span></div></button>`;
+    return `<div class="stack">
+      <div class="hero pro-hero">
+        <span class="row-start" style="position:relative;z-index:1;gap:8px">${icon('crown', 22)}<b style="font-size:20px">Muller Pro</b></span>
+        <span class="hero-label" style="position:relative;z-index:1">${esc(pro ? t('proActive')(fmtDate(m.pro_until)) : t('proLead'))}</span>
+      </div>
+      <div class="card">${t('proBenefits').map((b) => `<div class="step"><span class="menu-icon" style="width:32px;height:32px">${icon('check', 16)}</span>
+        <div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div></div>`).join('')}</div>
+      <div class="section" style="margin:8px 0 0">${esc(pro ? t('extendPro') : t('getPro'))}</div>
+      ${pending ? `<div class="warn-box">${esc(t('orderSent'))}: ${esc(pending.title)}</div>` : ''}
+      <div class="grid2">${plan('month', s.pro_month, t('perMonth'))}${plan('year', s.pro_year, t('perYear'), save > 0 ? t('saveYear')(save) : '')}</div>
+    </div>`;
+  }
+
+  function viewProducts(kind) {
+    const list = S.market.products.filter((p) => p.kind === kind);
+    if (!list.length) return empty(kind === 'library' ? 'book' : 'bag', t(kind === 'library' ? 'noLibrary' : 'noShop'));
+    const pendingIds = new Set(S.market.orders.filter((o) => o.kind === 'product').map((o) => o.product_id));
+    return `<div class="stack">${list.map((p) => {
+      let priceTag;
+      if (p.price === 0) priceTag = `<span class="badge approved">${esc(t('free'))}</span>`;
+      else if (p.pro_free) priceTag = `<span class="points" style="color:var(--text)">${esc(money(p.price))}</span>`;
+      else priceTag = `<span class="points" style="color:var(--text)">${esc(money(p.price))}</span>`;
+      let action;
+      if (p.open) {
+        action = p.file_url
+          ? `<button class="btn small" data-act="link" data-url="${esc(p.file_url)}">${icon('ext', 16)}${esc(t('open'))}</button>`
+          : `<span class="muted">${esc(t('noFile'))}</span>`;
+      } else if (pendingIds.has(p.id)) {
+        action = `<span class="badge pending">${esc(t('orderSent'))}</span>`;
+      } else {
+        action = `<button class="btn small" data-act="order" data-kind="product" data-id="${p.id}">${icon('lock', 16)}${esc(t('get'))}</button>`;
+      }
+      return `<div class="card">
+        <div class="row">${p.category ? `<span class="tag">${esc(p.category)}</span>` : '<span></span>'}${priceTag}</div>
+        <div class="title">${esc(L(p, 'title'))}</div>
+        ${L(p, 'desc') ? `<div class="desc muted">${esc(L(p, 'desc'))}</div>` : ''}
+        ${p.pro_free && p.price > 0 ? `<div class="meta"><span>${icon('crown', 14)}${esc(t('proFree'))}</span></div>` : ''}
+        <div class="row"><span></span>${action}</div></div>`;
+    }).join('')}</div>`;
+  }
+
+  function viewOrder() {
+    const d = S.orderDraft;
+    if (!d) return '';
+    return `<div class="stack">
+      <div class="card"><span class="menu-icon">${icon(d.kind === 'pro' ? 'crown' : 'bag')}</span>
+        <h1 class="h1">${esc(t('orderTitle'))}</h1>
+        <div class="row"><b>${esc(d.title)}</b><span class="price">${esc(money(d.amount))}</span></div>
+        <div class="info-box">${icon('info', 16)}<span>${esc(t('orderLead'))}</span></div>
+        <label>${esc(t('phone'))}<input id="o-phone" type="tel" inputmode="tel" placeholder="${esc(t('phonePh'))}"></label>
+        <label>${esc(t('orderNote'))}<textarea id="o-note" rows="2" maxlength="500"></textarea></label>
+        <button class="btn block" data-act="sendOrder">${icon('send', 18)}${esc(t('sendOrder'))}</button></div></div>`;
+  }
+
   // ---------- Admin ----------
   function viewAdmin() {
     const pend = S.admin.pending;
     const pendCount = pend ? pend.subs.length + pend.suggestions.length : 0;
-    const secs = ['review', 'tasks', 'members', 'stats', 'broadcast'];
-    const seg = `<div class="seg">${secs.map((s) => `<button data-act="adminSec" data-v="${s}" class="${S.adminSec === s ? 'on' : ''}">${esc(t('a_' + s))}${s === 'review' && pendCount ? `<span class="count">${pendCount}</span>` : ''}</button>`).join('')}</div>`;
+    const ordersNew = S.admin.orders ? S.admin.orders.filter((o) => o.status === 'new').length : 0;
+    const secs = ['review', 'orders', 'tasks', 'products', 'members', 'stats', 'broadcast'];
+    const badgeFor = (s) => (s === 'review' && pendCount ? pendCount : s === 'orders' && ordersNew ? ordersNew : 0);
+    const seg = `<div class="seg">${secs.map((s) => `<button data-act="adminSec" data-v="${s}" class="${S.adminSec === s ? 'on' : ''}">${esc(t('a_' + s))}${badgeFor(s) ? `<span class="count">${badgeFor(s)}</span>` : ''}</button>`).join('')}</div>`;
     let body = '';
     if (S.adminSec === 'review') body = viewAdminReview();
+    else if (S.adminSec === 'orders') body = viewAdminOrders();
+    else if (S.adminSec === 'products') body = viewAdminProducts();
     else if (S.adminSec === 'tasks') body = viewAdminTasks();
     else if (S.adminSec === 'members') body = viewAdminMembers();
     else if (S.adminSec === 'stats') body = viewAdminStats();
@@ -551,6 +725,66 @@
       : `<div class="card muted">${esc(t('noPendingSugg'))}</div>`;
     return `<div class="section">${esc(t('pendingTitle'))}<small>${pend.subs.length}</small></div><div class="stack">${subs}</div>
       <div class="section">${esc(t('pendingSugg'))}<small>${pend.suggestions.length}</small></div><div class="stack">${sugg}</div>`;
+  }
+
+  function viewAdminOrders() {
+    const all = S.admin.orders;
+    if (!all) return '<div class="splash"><div class="spinner"></div></div>';
+    const fresh = all.filter((o) => o.status === 'new');
+    const old = all.filter((o) => o.status !== 'new').slice(0, 30);
+    const card = (o) => `<div class="card">
+        <div class="row"><span class="title">${esc(o.title)}</span><span class="price">${esc(money(o.amount))}</span></div>
+        <div class="meta"><span>${icon('user', 14)}${esc(who(o.members))}</span><span>${icon('clock', 14)}${esc(fmtDate(o.created_at))}</span></div>
+        <div class="row-start" style="gap:8px"><b>${esc(o.phone)}</b>
+          ${o.members && o.members.username ? `<button class="link-btn" data-act="tgUser" data-u="${esc(o.members.username)}">@${esc(o.members.username)}</button>` : ''}</div>
+        ${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}
+        ${o.status === 'new'
+          ? `<input id="onote-${o.id}" placeholder="${esc(t('notePh'))}">
+             <div class="btns"><button class="btn ok" data-act="orderDone" data-id="${o.id}">${esc(t('orderDone'))}</button>
+             <button class="btn bad" data-act="orderCancel" data-id="${o.id}">${esc(t('orderCancel'))}</button></div>`
+          : `<div class="row"><span class="badge ${o.status === 'done' ? 'approved' : 'rejected'}">${esc(t(o.status === 'done' ? 'st_done' : 'st_canceled'))}</span>
+             <span class="muted">${esc(fmtDate(o.handled_at))}</span></div>`}</div>`;
+    return `<div class="section">${esc(t('ordersNew'))}<small>${fresh.length}</small></div>
+      <div class="stack">${fresh.length ? fresh.map(card).join('') : empty('bag', t('noOrders'))}</div>
+      ${old.length ? `<div class="section">${esc(t('ordersOld'))}<small>${old.length}</small></div><div class="stack">${old.map(card).join('')}</div>` : ''}`;
+  }
+
+  function viewAdminProducts() {
+    const editing = S.editProductId != null ? S.admin.products.find((x) => x.id === S.editProductId) : null;
+    if (S.editProductId != null && !editing) S.editProductId = null;
+    const v = editing || { kind: 'library', title_uz: '', title_ru: '', desc_uz: '', desc_ru: '', category: '', price: 0, pro_free: false, file_url: '' };
+    const s = S.admin.settings || { pro_month: 0, pro_year: 0 };
+    const settings = `<div class="card"><div class="title">${esc(t('proPrices'))}</div>
+        <div class="grid2"><label>${esc(t('priceMonth'))}<input id="set-month" type="number" min="0" inputmode="numeric" value="${esc(s.pro_month)}"></label>
+          <label>${esc(t('priceYear'))}<input id="set-year" type="number" min="0" inputmode="numeric" value="${esc(s.pro_year)}"></label></div>
+        <button class="btn ghost" data-act="saveSettings">${esc(t('save'))}</button></div>`;
+    const kindBtn = (k) => `<button class="chip ${v.kind === k ? 'on' : ''}" data-act="pKind" data-v="${k}" type="button">${esc(t(k === 'library' ? 'mk_library' : 'mk_shop'))}</button>`;
+    const form = `<div class="card" id="product-form">
+        <div class="title">${esc(editing ? t('editProduct') : t('newProduct'))}</div>
+        <label>${esc(t('pKind'))}</label><div class="row-start" style="gap:8px;margin-top:-4px" id="p-kind" data-v="${esc(v.kind)}">${kindBtn('library')}${kindBtn('shop')}</div>
+        <label>${esc(t('titleUz'))}<input id="p-title_uz" maxlength="200" value="${esc(v.title_uz)}"></label>
+        <label>${esc(t('titleRu'))}<input id="p-title_ru" maxlength="200" value="${esc(v.title_ru)}"></label>
+        <label>${esc(t('descUz'))}<textarea id="p-desc_uz" rows="3" maxlength="3000">${esc(v.desc_uz)}</textarea></label>
+        <label>${esc(t('descRu'))}<textarea id="p-desc_ru" rows="3" maxlength="3000">${esc(v.desc_ru)}</textarea></label>
+        <div class="grid2"><label>${esc(t('pCategory'))}<input id="p-category" maxlength="60" placeholder="Shablon" value="${esc(v.category)}"></label>
+          <label>${esc(t('pPrice'))}<input id="p-price" type="number" min="0" inputmode="numeric" value="${esc(v.price)}"></label></div>
+        <label style="flex-direction:row;align-items:center;gap:10px;color:var(--text)"><input id="p-pro_free" type="checkbox" style="width:20px;height:20px" ${v.pro_free ? 'checked' : ''}>${esc(t('pProFree'))}</label>
+        <label>${esc(t('pFile'))}<input id="p-file_url" type="url" placeholder="https://" value="${esc(v.file_url)}"></label>
+        <div class="muted">${esc(t('pFileHint'))}</div>
+        ${editing
+          ? `<div class="btns"><button class="btn" data-act="saveProduct">${esc(t('save'))}</button><button class="btn ghost" data-act="cancelProduct">${esc(t('cancel'))}</button></div>`
+          : `<button class="btn block" data-act="createProduct">${esc(t('create'))}</button>`}</div>`;
+    const list = S.admin.products.length ? S.admin.products.map((p) => `<div class="card">
+        <div class="row"><span class="title">${esc(L(p, 'title'))}</span><span class="price">${p.price ? esc(money(p.price)) : esc(t('free'))}</span></div>
+        <div class="meta"><span class="tag">${esc(t(p.kind === 'library' ? 'mk_library' : 'mk_shop'))}</span>
+          ${p.category ? `<span>${esc(p.category)}</span>` : ''}${p.pro_free ? `<span>${icon('crown', 14)}Pro</span>` : ''}
+          ${p.active ? '' : `<span class="badge rejected">${esc(t('hidden'))}</span>`}</div>
+        <div class="btns"><button class="btn ghost small" data-act="editProduct" data-id="${p.id}">${esc(t('edit'))}</button>
+          <button class="btn ghost small" data-act="toggleProduct" data-id="${p.id}" data-v="${p.active ? '0' : '1'}">${esc(p.active ? t('hide') : t('show'))}</button>
+          <button class="btn bad small" data-act="deleteProduct" data-id="${p.id}">${esc(t('del'))}</button></div></div>`).join('')
+      : empty('bag', t('noShop'));
+    return `<div class="stack" style="margin-top:12px">${settings}${form}</div>
+      <div class="section">${esc(t('allProducts'))}<small>${S.admin.products.length}</small></div><div class="stack">${list}</div>`;
   }
 
   function viewAdminTasks() {
@@ -610,6 +844,9 @@
       <div class="grid2">${tile('st_tasks', s.tasks_active)}${tile('st_pending', s.subs_pending)}${tile('st_approved', s.subs_approved)}${tile('st_rejected', s.subs_rejected)}</div>
       <div class="section">${esc(t('points'))}</div>
       <div class="grid3">${tile('st_awarded', s.points_awarded)}${tile('st_unpaid', s.points_unpaid)}${tile('st_paid', s.points_paid)}</div>
+      <div class="section">${esc(t('a_sales'))}</div>
+      <div class="grid2">${tile('st_pro', s.pro_active)}${tile('st_orders_new', s.orders_new)}${tile('st_orders_done', s.orders_done)}${tile('st_products', s.products_active)}</div>
+      <div class="tile" style="margin-top:8px"><b>${fmt(s.orders_done_sum)}</b><span>${esc(t('st_orders_sum'))}</span></div>
       <div class="section">${esc(t('refTreeTitle'))}<small>${refs.length}</small></div>
       ${refs.length ? `<div class="card" style="gap:0">${refs.map((m) => `<div class="list-row">
           <span class="avatar sm">${esc(initials(m.invited_by))}</span>
@@ -627,9 +864,11 @@
 
   // ---------- Pastki menyu ----------
   function viewNav() {
-    const items = [['home', 'grid'], ['mine', 'check'], ['rating', 'trophy'], ['profile', 'user']];
+    const items = [['home', 'grid'], ['mine', 'check'], ['market', 'bag'], ['profile', 'user']];
     if (S.isAdmin) items.push(['admin', 'shield']);
-    const pendingDot = S.isAdmin && S.admin.pending && (S.admin.pending.subs.length + S.admin.pending.suggestions.length) > 0;
+    const pendingDot = S.isAdmin && (
+      (S.admin.pending && (S.admin.pending.subs.length + S.admin.pending.suggestions.length) > 0)
+      || (S.admin.orders && S.admin.orders.some((o) => o.status === 'new')));
     return `<nav class="nav"><div class="nav-inner">${items.map(([k, ic]) => `<button data-act="tab" data-v="${k}" class="${S.tab === k ? 'on' : ''}" aria-label="${esc(t('nav_' + k))}">
       ${icon(ic, 22)}<span>${esc(t('nav_' + k))}</span>${k === 'admin' && pendingDot ? '<i class="dot"></i>' : ''}</button>`).join('')}</div></nav>`;
   }
@@ -647,8 +886,10 @@
     else if (S.page === 'referral') body = viewReferral();
     else if (S.page === 'suggest') body = viewSuggest();
     else if (S.page === 'help') body = viewHelp();
+    else if (S.page === 'rating') body = viewRating();
+    else if (S.page === 'order') body = viewOrder();
     else if (S.tab === 'mine') body = viewMine();
-    else if (S.tab === 'rating') body = viewRating();
+    else if (S.tab === 'market') body = viewMarket();
     else if (S.tab === 'profile') body = viewProfile();
     else if (S.tab === 'admin' && S.isAdmin) body = viewAdmin();
     else body = viewHome();
@@ -665,6 +906,17 @@
     return {
       title_uz: f('title_uz'), title_ru: f('title_ru'), desc_uz: f('desc_uz'), desc_ru: f('desc_ru'),
       platform: f('platform'), points: Number(f('points')), slots: Number(f('slots')),
+    };
+  };
+
+  const productForm = () => {
+    const f = (k) => val('p-' + k);
+    const box = document.getElementById('p-kind');
+    const cb = document.getElementById('p-pro_free');
+    return {
+      kind: box ? box.dataset.v : 'library',
+      title_uz: f('title_uz'), title_ru: f('title_ru'), desc_uz: f('desc_uz'), desc_ru: f('desc_ru'),
+      category: f('category'), price: Number(f('price') || 0), pro_free: !!(cb && cb.checked), file_url: f('file_url'),
     };
   };
 
@@ -687,6 +939,86 @@
       S.page = el.dataset.v; render(); window.scrollTo(0, 0);
       if (S.page === 'suggest') { S.suggestions = await api('suggestions'); render(); }
       if (S.page === 'referral' && !S.profile) { S.profile = await api('profile'); render(); }
+      if (S.page === 'rating') { S.rating = await api('rating'); render(); }
+    },
+    async goPro() {
+      S.tab = 'market'; S.marketSec = 'pro'; S.page = null;
+      render(); window.scrollTo(0, 0);
+      await loadMarket(); render();
+    },
+    async marketSec(el) {
+      S.marketSec = el.dataset.v; render();
+      if (!S.market) { await loadMarket(); render(); }
+    },
+    order(el) {
+      if (el.dataset.kind === 'pro') {
+        const year = el.dataset.plan === 'year';
+        const s = (S.market && S.market.settings) || {};
+        S.orderDraft = { kind: 'pro', plan: year ? 'year' : 'month', title: `Muller Pro — ${t(year ? 'planYear' : 'planMonth')}`, amount: year ? s.pro_year : s.pro_month };
+      } else {
+        const p = S.market.products.find((x) => x.id === Number(el.dataset.id));
+        if (!p) return;
+        S.orderDraft = { kind: 'product', productId: p.id, title: L(p, 'title'), amount: p.price };
+      }
+      S.page = 'order'; render(); window.scrollTo(0, 0);
+    },
+    async sendOrder() {
+      const d = S.orderDraft;
+      await api('order', { kind: d.kind, plan: d.plan, productId: d.productId, phone: val('o-phone'), note: val('o-note') });
+      haptic('success'); toast(t('orderOk'));
+      S.orderDraft = null; S.page = null;
+      await loadMarket(); render(); window.scrollTo(0, 0);
+    },
+    tgUser(el) {
+      const u = el.dataset.u;
+      if (u && tg.openTelegramLink) tg.openTelegramLink('https://t.me/' + encodeURIComponent(u));
+    },
+    // --- admin: arizalar va mahsulotlar ---
+    async orderDone(el) {
+      if (!(await confirmDlg(t('confirmDone')))) return;
+      await api('orderDone', { id: Number(el.dataset.id) });
+      haptic('success'); toast(t('doneOk'));
+      await loadAdminSec(); render();
+    },
+    async orderCancel(el) {
+      await api('orderCancel', { id: Number(el.dataset.id), note: val('onote-' + el.dataset.id) });
+      toast(t('canceledOk'));
+      await loadAdminSec(); render();
+    },
+    pKind(el) {
+      const box = document.getElementById('p-kind');
+      if (!box) return;
+      box.dataset.v = el.dataset.v;
+      box.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.v === el.dataset.v));
+    },
+    async createProduct() {
+      await api('createProduct', productForm());
+      haptic('success'); toast(t('pCreated'));
+      await loadAdminSec(); S.market = null; render();
+    },
+    editProduct(el) {
+      S.editProductId = Number(el.dataset.id); render();
+      const f = document.getElementById('product-form'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth' });
+    },
+    cancelProduct() { S.editProductId = null; render(); },
+    async saveProduct() {
+      await api('updateProduct', Object.assign({ id: S.editProductId }, productForm()));
+      toast(t('saved')); S.editProductId = null;
+      await loadAdminSec(); S.market = null; render();
+    },
+    async toggleProduct(el) {
+      await api('toggleProduct', { id: Number(el.dataset.id), active: el.dataset.v === '1' });
+      await loadAdminSec(); S.market = null; render();
+    },
+    async deleteProduct(el) {
+      if (!(await confirmDlg(t('confirmDeleteP')))) return;
+      await api('deleteProduct', { id: Number(el.dataset.id) });
+      toast(t('deleted'));
+      await loadAdminSec(); S.market = null; render();
+    },
+    async saveSettings() {
+      S.admin.settings = await api('saveSettings', { pro_month: Number(val('set-month')), pro_year: Number(val('set-year')) });
+      toast(t('saved')); S.market = null;
     },
     link(el) {
       const url = el.dataset.url || '';
@@ -833,7 +1165,8 @@
       await loadTasks();
       render();
       if (S.isAdmin) {
-        S.admin.pending = await api('adminPending').catch(() => null);
+        const r = await Promise.all([api('adminPending').catch(() => null), api('adminOrders').catch(() => null)]);
+        S.admin.pending = r[0]; S.admin.orders = r[1];
         render();
       }
     } catch (e) {

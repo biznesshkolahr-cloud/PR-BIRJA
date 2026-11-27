@@ -54,7 +54,50 @@ const MSG = {
 };
 const msgFor = (lang) => MSG[lang] || MSG.uz;
 
-const ME_FIELDS = 'id,first_name,username,lang,points,paid_total,approved_count,ref_earned,ref_by,created_at';
+const ME_FIELDS = 'id,first_name,username,lang,points,paid_total,approved_count,ref_earned,ref_by,pro_until,created_at';
+
+const isPro = (m) => !!(m && m.pro_until && new Date(m.pro_until) > new Date());
+
+function cleanFileUrl(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  return cleanUrl(s);
+}
+
+function productFields(body) {
+  const p = {
+    kind: body.kind === 'shop' ? 'shop' : 'library',
+    title_uz: str(body.title_uz, 200),
+    title_ru: str(body.title_ru, 200),
+    desc_uz: str(body.desc_uz, 3000),
+    desc_ru: str(body.desc_ru, 3000),
+    category: str(body.category, 60),
+    price: int(body.price),
+    pro_free: body.pro_free === true,
+    file_url: cleanFileUrl(body.file_url),
+  };
+  if (!p.title_uz || !p.title_ru) throw new AppError('FIELDS');
+  if (p.price < 0 || p.price > 100000000) throw new AppError('FIELDS');
+  return p;
+}
+
+const fmtSum = (n) => Number(n || 0).toLocaleString('ru-RU');
+const fmtDay = (iso) => {
+  const d = new Date(iso);
+  return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`;
+};
+const ORDER_MSG = {
+  uz: {
+    pro: (until) => `⭐ Muller Pro faollashtirildi! Amal qilish muddati: ${until} gacha.`,
+    product: (title) => `📦 «${title}» sizga ochildi. Ilovadagi Do'kon bo'limidan oching.`,
+    canceled: (title, note) => `Arizangiz bekor qilindi: ${title}${note ? `\nIzoh: ${note}` : ''}`,
+  },
+  ru: {
+    pro: (until) => `⭐ Muller Pro активирован! Действует до ${until}.`,
+    product: (title) => `📦 «${title}» открыт для вас. Откройте в разделе «Магазин» в приложении.`,
+    canceled: (title, note) => `Заявка отменена: ${title}${note ? `\nКомментарий: ${note}` : ''}`,
+  },
+};
 
 async function handle(action, body, tgUser, isAdmin) {
   const uid = tgUser.id;
@@ -134,6 +177,67 @@ async function handle(action, body, tgUser, isAdmin) {
       });
       const who = `${tgUser.first_name || ''}${tgUser.username ? ` (@${tgUser.username})` : ''}`;
       await tgSend(adminId, `💡 Yangi taklif\n${title}\n${who}${details ? `\n\n${details}` : ''}`);
+      return row;
+    }
+
+    case 'market': {
+      const [settingsRows, products, access, orders, meRows] = await Promise.all([
+        sb('settings?id=eq.1&select=pro_month,pro_year'),
+        sb('products?active=eq.true&order=created_at.desc'),
+        sb(`product_access?user_id=eq.${uid}&select=product_id`),
+        sb(`orders?user_id=eq.${uid}&status=eq.new&select=id,kind,plan,product_id,title,created_at`),
+        sb(`members?id=eq.${uid}&select=pro_until`),
+      ]);
+      const pro = isPro(meRows[0]);
+      const owned = new Set(access.map((a) => a.product_id));
+      const list = products.map((p) => {
+        const open = p.price === 0 || owned.has(p.id) || (p.pro_free && pro);
+        const { file_url, ...rest } = p;
+        return { ...rest, open, file_url: open ? file_url : '' };
+      });
+      return {
+        settings: settingsRows[0] || { pro_month: 0, pro_year: 0 },
+        products: list,
+        orders,
+        pro,
+        pro_until: meRows[0] ? meRows[0].pro_until : null,
+      };
+    }
+
+    case 'order': {
+      const kind = body.kind === 'pro' ? 'pro' : 'product';
+      const phone = str(body.phone, 30);
+      const note = str(body.note, 500);
+      if (phone.replace(/\D/g, '').length < 7) throw new AppError('PHONE');
+
+      const pending = await sb(`orders?user_id=eq.${uid}&status=eq.new&select=id,kind,product_id`);
+      if (pending.length >= 5) throw new AppError('TOO_MANY');
+
+      const order = { user_id: uid, kind, phone, note };
+      if (kind === 'pro') {
+        const plan = body.plan === 'year' ? 'year' : 'month';
+        if (pending.some((o) => o.kind === 'pro')) throw new AppError('ORDER_EXISTS');
+        const [s] = await sb('settings?id=eq.1&select=pro_month,pro_year');
+        Object.assign(order, {
+          plan,
+          title: plan === 'year' ? 'Muller Pro — 1 yil' : 'Muller Pro — 1 oy',
+          amount: s ? (plan === 'year' ? s.pro_year : s.pro_month) : 0,
+        });
+      } else {
+        const productId = int(body.productId);
+        if (pending.some((o) => o.product_id === productId)) throw new AppError('ORDER_EXISTS');
+        const [p] = await sb(`products?id=eq.${productId}&active=eq.true&select=id,title_uz,price`);
+        if (!p) throw new AppError('NOT_FOUND');
+        if (p.price === 0) throw new AppError('FREE');
+        const owned = await sb(`product_access?user_id=eq.${uid}&product_id=eq.${productId}&select=product_id`);
+        if (owned.length) throw new AppError('OWNED');
+        Object.assign(order, { product_id: p.id, title: p.title_uz, amount: p.price });
+      }
+
+      const [row] = await sb('orders', { method: 'POST', body: order, prefer: 'return=representation' });
+      const who = `${tgUser.first_name || ''}${tgUser.username ? ` (@${tgUser.username})` : ''}`;
+      await tgSend(adminId,
+        `🛒 Yangi ariza #${row.id}\n${row.title}\nSumma: ${fmtSum(row.amount)} so'm\n${who}\nTel: ${phone}${note ? `\nIzoh: ${note}` : ''}`);
       return row;
     }
   }
@@ -226,6 +330,71 @@ async function handle(action, body, tgUser, isAdmin) {
 
     case 'adminStats':
       return rpc('admin_stats', {});
+
+    case 'adminOrders':
+      return sb('orders?select=id,kind,plan,product_id,title,amount,phone,note,status,created_at,handled_at,members(first_name,username)&order=created_at.desc&limit=150');
+
+    case 'orderDone': {
+      const res = await rpc('complete_order', { p_id: int(body.id) });
+      const m = ORDER_MSG[res.lang] || ORDER_MSG.uz;
+      await tgSend(res.user_id, res.kind === 'pro' ? m.pro(fmtDay(res.pro_until)) : m.product(res.title));
+      return res;
+    }
+
+    case 'orderCancel': {
+      const note = str(body.note, 300);
+      const rows = await sb(`orders?id=eq.${int(body.id)}&status=eq.new&select=id,title,user_id,members(lang)`, {
+        method: 'PATCH',
+        body: { status: 'canceled', handled_at: new Date().toISOString(), note },
+        prefer: 'return=representation',
+      });
+      if (!rows.length) throw new AppError('NOT_PENDING');
+      const o = rows[0];
+      const m = ORDER_MSG[(o.members && o.members.lang)] || ORDER_MSG.uz;
+      await tgSend(o.user_id, m.canceled(o.title, note));
+      return { ok: true };
+    }
+
+    case 'adminProducts':
+      return sb('products?order=created_at.desc');
+
+    case 'createProduct': {
+      const [row] = await sb('products', { method: 'POST', body: productFields(body), prefer: 'return=representation' });
+      return row;
+    }
+
+    case 'updateProduct': {
+      const rows = await sb(`products?id=eq.${int(body.id)}`, {
+        method: 'PATCH', body: productFields(body), prefer: 'return=representation',
+      });
+      if (!rows.length) throw new AppError('NOT_FOUND');
+      return rows[0];
+    }
+
+    case 'toggleProduct': {
+      await sb(`products?id=eq.${int(body.id)}`, { method: 'PATCH', body: { active: body.active === true } });
+      return { ok: true };
+    }
+
+    case 'deleteProduct': {
+      const id = int(body.id);
+      const used = await sb(`orders?product_id=eq.${id}&select=id&limit=1`);
+      if (used.length) throw new AppError('HAS_ORDERS');
+      await sb(`products?id=eq.${id}`, { method: 'DELETE' });
+      return { ok: true };
+    }
+
+    case 'adminSettings': {
+      const rows = await sb('settings?id=eq.1&select=pro_month,pro_year');
+      return rows[0] || { pro_month: 0, pro_year: 0 };
+    }
+
+    case 'saveSettings': {
+      const s = { pro_month: int(body.pro_month), pro_year: int(body.pro_year) };
+      if (s.pro_month < 0 || s.pro_year < 0 || s.pro_month > 100000000 || s.pro_year > 100000000) throw new AppError('FIELDS');
+      await sb('settings', { method: 'POST', body: { id: 1, ...s }, prefer: 'resolution=merge-duplicates' });
+      return s;
+    }
 
     case 'broadcast': {
       const text = str(body.text, 3500);

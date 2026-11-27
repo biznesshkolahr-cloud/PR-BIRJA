@@ -75,7 +75,17 @@ O'rnatish:
 2. GitHub → **Add file → Upload files** → barcha fayl va papkalarni (`vercel.json` bilan birga) qayta sudrab tashlang → **Commit changes**.
 3. Vercel o'zi yangilanadi (1–2 daqiqa). Ilovani yopib, qayta oching.
 
-Yangi o'rnatishda: avval `schema.sql`, keyin `update-1.sql`.
+Yangi o'rnatishda: avval `schema.sql`, keyin `update-1.sql`, keyin `update-2.sql`.
+
+## 2-yangilanish (Muller Pro, Kutubxona, Do'kon)
+Yangi **Do'kon** bo'limi pastki menyuda joylashgan. Ichida uchta qism bor: **Muller Pro** (oylik va yillik reja), **Kutubxona** va **Mahsulotlar**. **Reyting** endi Profil bo'limida turadi.
+To'lov hozircha yo'q: foydalanuvchi ariza qoldiradi (telefon raqami bilan), admin u bilan bog'lanadi va **Arizalar** bo'limida "Bajarildi" ni bosadi. Shundan keyin Pro faollashadi (30 yoki 365 kunga) yoki fayl ochiladi.
+Admin bo'limida qo'shimcha **Arizalar** va **Mahsulotlar** qismlari bor: mahsulot qo'shish, tahrirlash, yashirish, Pro narxlarini o'zgartirish. **Statistika**ga savdo ko'rsatkichlari qo'shildi.
+Pro a'zolar har bir tasdiqlangan ishga qo'shimcha **+5% ball** oladi.
+
+O'rnatish:
+1. Supabase → **SQL Editor** → `update-2.sql` → **Run**.
+2. GitHub'ga barcha fayllarni qayta yuklang → **Commit changes**. Vercel o'zi yangilanadi.
 
 ## Muammolar
 - **"Kirishda xato"**: `BOT_TOKEN` noto'g'ri yoki ilova bot orqali emas, oddiy brauzerda ochilgan.

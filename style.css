@@ -207,6 +207,16 @@ details p { margin: 8px 0 0; font-size: 14px; color: var(--hint); }
 .warn-box { background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
 .info-box { background: var(--accent-soft); color: var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: flex-start; }
 
+/* ---------- Do'kon va Pro ---------- */
+button.card.promo { flex-direction: row; align-items: center; gap: 12px; border: 1.5px solid var(--accent-soft); }
+.promo-icon { background: var(--gold-soft); color: var(--gold); }
+.pro-hero { background: #312E81; }
+.pro-hero::after { background: rgba(251, 191, 36, .16); }
+.pro-hero svg { color: #FBBF24; }
+button.card.plan { gap: 6px; border: 2px solid var(--line); }
+button.card.plan:disabled { opacity: .5; cursor: default; }
+.price { font-size: 20px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+
 /* ---------- Pastki menyu ---------- */
 .nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
