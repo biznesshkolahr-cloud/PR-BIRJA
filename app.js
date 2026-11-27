@@ -5,67 +5,229 @@
   const $app = document.getElementById('app');
   const $toast = document.getElementById('toast');
 
+  // ======================= Matnlar (UZ / RU) =======================
   const I18N = {
     uz: {
-      points: 'ball',
-      tabTasks: 'Topshiriqlar', tabMine: 'Mening ishlarim', tabAdmin: 'Admin',
-      noTasks: 'Hozircha topshiriq yo‘q', slots: 'joy',
+      hello: 'Salom', points: 'ball',
+      nav_home: 'Topshiriqlar', nav_mine: 'Ishlarim', nav_rating: 'Reyting', nav_profile: 'Profil', nav_admin: 'Admin',
+      balance: 'Balansingiz', paidTotal: 'To‘langan', approvedCnt: 'Tasdiqlangan', pendingCnt: 'Tekshiruvda',
+      all: 'Hammasi', newTasks: 'Yangi topshiriqlar', noTasks: 'Hozircha topshiriq yo‘q', noTasksFilter: 'Bu bo‘limda topshiriq yo‘q',
+      slots: 'joy', back: 'Orqaga',
       linkLabel: 'Chop etilgan maqola havolasi', commentLabel: 'Izoh (ixtiyoriy)',
       submitTitle: 'Natijani yuborish', send: 'Yuborish', resend: 'Qayta yuborish',
-      sent: 'Yuborildi! Admin tekshiradi.', full: 'Bu topshiriqda joy qolmagan',
-      status_pending: 'Tekshiruvda', status_approved: 'Tasdiqlandi', status_rejected: 'Rad etildi',
-      yourLink: 'Sizning havolangiz', adminNote: 'Admin izohi',
-      noSubs: 'Siz hali hech narsa yubormagansiz',
-      pendingTitle: 'Tekshirish kerak', noPending: 'Tekshiriladigan ish yo‘q',
-      approve: 'Tasdiqlash', reject: 'Rad etish', notePh: 'Izoh (frilanserga boradi)',
-      approved: 'Tasdiqlandi', rejected: 'Rad etildi',
-      newTask: 'Yangi topshiriq', titleUz: 'Nomi (o‘zbekcha)', titleRu: 'Nomi (ruscha)',
+      sent: 'Yuborildi! Admin tekshiradi.', full: 'Bu topshiriqda joy qolmagan', requirements: 'Talablar',
+      status_pending: 'Tekshiruvda', status_approved: 'Tasdiqlandi', status_rejected: 'Rad etildi', status_accepted: 'Qabul qilindi',
+      yourLink: 'Sizning havolangiz', adminNote: 'Admin izohi', earned: 'Olingan ball',
+      noSubs: 'Siz hali hech narsa yubormagansiz', goTasks: 'Topshiriqlarni ko‘rish',
+      bonusInfo: (p) => `Darajangiz bo‘yicha har bir topshiriqqa +${p}% bonus`,
+      // Reyting
+      ratingTitle: 'Reyting', ratingSub: (m) => `${m} oyi bo‘yicha`, yourPlace: 'Sizning o‘rningiz',
+      noPlace: 'Bu oy hali tasdiqlangan ishingiz yo‘q', noRating: 'Bu oy hali reyting bo‘sh', works: 'ish', you: 'Siz',
+      ratingHint: 'Reyting har oy boshida yangilanadi. Faqat tasdiqlangan ishlar hisoblanadi.',
+      // Profil, daraja
+      profileTitle: 'Profil', lvl_bronze: 'Bronza', lvl_silver: 'Kumush', lvl_gold: 'Oltin',
+      toNext: (lvl, n) => `${lvl} darajasigacha yana ${n} ta ish`, maxLevel: 'Eng yuqori daraja!',
+      bonusLine: (p) => (p ? `Har bir ishga +${p}% bonus` : 'Kumush darajada +5% bonus ochiladi'),
+      m_ref: 'Do‘stlarni taklif qilish', m_ref_sub: 'Do‘stingiz ballaridan 5% oling',
+      m_sugg: 'Mening takliflarim', m_sugg_sub: 'G‘oya yoki mavzu taklif qiling',
+      m_help: 'Qoidalar va yordam', m_help_sub: 'Qanday ishlaydi, savollar',
+      m_lang: 'Til', payoutsTitle: 'To‘lovlar tarixi', noPayouts: 'Hali to‘lov bo‘lmagan',
+      // Referal
+      refTitle: 'Do‘stlarni taklif qilish', refLead: 'Havolangizni ulashing. Do‘stingiz shu havola orqali qo‘shilsa, uning har bir tasdiqlangan ishidan 5% ball sizga yoziladi.',
+      yourLinkRef: 'Sizning havolangiz', copy: 'Nusxalash', copied: 'Nusxalandi', share: 'Ulashish',
+      friendsCnt: 'Do‘stlar', refEarned: 'Do‘stlardan ball', myFriends: 'Mening do‘stlarim', noFriends: 'Hali hech kim qo‘shilmagan',
+      shareText: 'PR Birja: maqola yozib, ball to‘plang! Mening havolam orqali qo‘shiling:', joined: 'qo‘shilgan',
+      // Takliflar
+      suggTitle: 'Mening takliflarim', suggLead: 'Maqola mavzusi, yangi platforma yoki ilovani yaxshilash bo‘yicha g‘oyangizni yuboring.',
+      suggName: 'Taklif mavzusi', suggDetails: 'Batafsil (ixtiyoriy)', suggSend: 'Taklif yuborish', suggSent: 'Taklif yuborildi',
+      noSugg: 'Hali taklif yubormagansiz', mySugg: 'Yuborilgan takliflar',
+      // Yordam
+      helpTitle: 'Qoidalar va yordam', howTitle: 'Qanday ishlaydi',
+      how1: ['Topshiriqni tanlang', 'Talablarni diqqat bilan o‘qing'],
+      how2: ['Maqolani yozing va chop eting', 'O‘z akkauntingizda, talab qilingan platformada'],
+      how3: ['Havolani yuboring', 'Admin 24 soat ichida tekshiradi'],
+      how4: ['Ball oling', 'Tasdiqlangach ball balansingizga tushadi'],
+      levelsTitle: 'Darajalar', lvlRule_bronze: '0–4 ta ish · bonus yo‘q', lvlRule_silver: '5–19 ta ish · +5% bonus', lvlRule_gold: '20+ ish · +10% bonus',
+      rulesTitle: 'Qoidalar',
+      rules: [
+        'Matnni o‘zingiz yozing. Ko‘chirilgan yoki to‘liq AI bilan yozilgan matn qabul qilinmaydi.',
+        'Maqola kamida 14 kun saytda turishi kerak. O‘chirilsa, ball qaytarib olinishi mumkin.',
+        'Bitta topshiriqqa bitta havola yuboriladi.',
+        'Soxta sharh, spam yoki boshqa odamning akkauntidan foydalanish taqiqlanadi.',
+      ],
+      faqTitle: 'Ko‘p beriladigan savollar',
+      faq: [
+        ['Ball qanday pulga aylanadi?', 'To‘plangan ball uchun to‘lovni admin amalga oshiradi. To‘lov bo‘lgach, bot orqali xabar olasiz.'],
+        ['Ishim rad etildi, nima qilay?', 'Admin izohini o‘qing, xatoni tuzating va o‘sha topshiriqqa qayta yuboring.'],
+        ['Qancha kutish kerak?', 'Odatda 24 soat ichida tekshiriladi.'],
+      ],
+      contactAdmin: 'Admin bilan bog‘lanish',
+      // Admin
+      adminTitle: 'Admin panel', a_review: 'Tekshiruv', a_tasks: 'Topshiriqlar', a_members: 'Frilanserlar', a_stats: 'Statistika', a_broadcast: 'E’lon',
+      pendingTitle: 'Yuborilgan havolalar', noPending: 'Tekshiriladigan ish yo‘q', pendingSugg: 'Takliflar', noPendingSugg: 'Yangi taklif yo‘q',
+      approve: 'Tasdiqlash', reject: 'Rad etish', accept: 'Qabul qilish', notePh: 'Izoh (frilanserga boradi)',
+      approved: 'Tasdiqlandi', rejected: 'Rad etildi', accepted: 'Qabul qilindi',
+      newTask: 'Yangi topshiriq', editTask: 'Topshiriqni tahrirlash', titleUz: 'Nomi (o‘zbekcha)', titleRu: 'Nomi (ruscha)',
       descUz: 'Talablar (o‘zbekcha)', descRu: 'Talablar (ruscha)', platform: 'Platforma',
-      pointsLabel: 'Ball', slotsLabel: 'Joylar soni', create: 'Topshiriq qo‘shish', created: 'Topshiriq qo‘shildi',
-      allTasks: 'Barcha topshiriqlar', hide: 'Yashirish', show: 'Faollashtirish', hidden: 'Yashirilgan',
+      pointsLabel: 'Ball', slotsLabel: 'Joylar soni', create: 'Topshiriq qo‘shish', save: 'Saqlash', cancel: 'Bekor qilish',
+      created: 'Topshiriq qo‘shildi', saved: 'Saqlandi', deleted: 'O‘chirildi',
+      allTasks: 'Barcha topshiriqlar', hide: 'Yashirish', show: 'Faollashtirish', hidden: 'Yashirilgan', edit: 'Tahrirlash', del: 'O‘chirish',
+      confirmDelete: 'Topshiriqni o‘chirasizmi?',
+      membersTitle: 'Frilanserlar', searchPh: 'Ism yoki @username', friends: 'do‘st', invitedBy: 'Taklif qilgan',
+      payBtn: (n) => `${n} ball to‘landi`, confirmPay: (n, name) => `${name}: ${n} ball to‘langan deb belgilansinmi? Ball 0 ga tushadi.`,
+      paidOk: 'To‘lov belgilandi', noMembers: 'Hali frilanser yo‘q', unpaid: 'To‘lanmagan',
+      st_members: 'Frilanserlar', st_members_7d: 'Oxirgi 7 kunda', st_active: 'Faol (ish yuborgan)', st_tasks: 'Faol topshiriqlar',
+      st_pending: 'Tekshiruvda', st_approved: 'Tasdiqlangan', st_rejected: 'Rad etilgan', st_awarded: 'Berilgan ball',
+      st_unpaid: 'To‘lanmagan ball', st_paid: 'To‘langan ball', st_refs: 'Referal orqali kelgan', st_sugg: 'Yangi takliflar',
+      refTreeTitle: 'Referallar: kim kimni taklif qilgan', noRefs: 'Hali referal orqali hech kim kelmagan',
+      bcTitle: 'Barcha frilanserlarga e’lon', bcLead: 'Xabar bot orqali har bir foydalanuvchiga yuboriladi.', bcPh: 'Xabar matni…',
+      bcSend: 'Yuborish', bcConfirm: 'E’lon barcha foydalanuvchilarga yuborilsinmi?', bcDone: (s, t) => `${s} / ${t} ta odamga yuborildi`,
       openInTg: 'Bu ilovani Telegram bot orqali oching.',
-      err_BAD_URL: 'Havola https:// bilan boshlanishi kerak',
-      err_SLOTS_FULL: 'Joylar tugagan', err_ALREADY: 'Siz bu topshiriqqa allaqachon yuborgansiz',
-      err_INACTIVE: 'Topshiriq yopilgan', err_NOT_PENDING: 'Bu ish allaqachon tekshirilgan',
-      err_AUTH: 'Kirishda xato. Ilovani yopib, qayta oching', err_FORBIDDEN: 'Ruxsat yo‘q',
-      err_FIELDS: 'Maydonlarni to‘g‘ri to‘ldiring', err_default: 'Xatolik yuz berdi. Qayta urinib ko‘ring',
+      err_BAD_URL: 'Havola https:// bilan boshlanishi kerak', err_SLOTS_FULL: 'Joylar tugagan',
+      err_ALREADY: 'Siz bu topshiriqqa allaqachon yuborgansiz', err_INACTIVE: 'Topshiriq yopilgan',
+      err_NOT_PENDING: 'Bu allaqachon ko‘rib chiqilgan', err_AUTH: 'Kirishda xato. Ilovani yopib, qayta oching',
+      err_FORBIDDEN: 'Ruxsat yo‘q', err_FIELDS: 'Maydonlarni to‘g‘ri to‘ldiring', err_TOO_MANY: 'Avvalgi takliflaringiz ko‘rib chiqilishini kuting',
+      err_HAS_SUBS: 'Bu topshiriqqa ishlar yuborilgan. O‘chirib bo‘lmaydi, yashiring.', err_NOTHING: 'To‘lanadigan ball yo‘q',
+      err_default: 'Xatolik yuz berdi. Qayta urinib ko‘ring',
+      months: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'],
     },
     ru: {
-      points: 'баллов',
-      tabTasks: 'Задания', tabMine: 'Мои работы', tabAdmin: 'Админ',
-      noTasks: 'Пока заданий нет', slots: 'мест',
+      hello: 'Привет', points: 'баллов',
+      nav_home: 'Задания', nav_mine: 'Мои работы', nav_rating: 'Рейтинг', nav_profile: 'Профиль', nav_admin: 'Админ',
+      balance: 'Ваш баланс', paidTotal: 'Выплачено', approvedCnt: 'Принято', pendingCnt: 'На проверке',
+      all: 'Все', newTasks: 'Новые задания', noTasks: 'Пока заданий нет', noTasksFilter: 'В этом разделе заданий нет',
+      slots: 'мест', back: 'Назад',
       linkLabel: 'Ссылка на опубликованную статью', commentLabel: 'Комментарий (необязательно)',
       submitTitle: 'Отправить результат', send: 'Отправить', resend: 'Отправить снова',
-      sent: 'Отправлено! Админ проверит.', full: 'Мест в этом задании не осталось',
-      status_pending: 'На проверке', status_approved: 'Принято', status_rejected: 'Отклонено',
-      yourLink: 'Ваша ссылка', adminNote: 'Комментарий админа',
-      noSubs: 'Вы ещё ничего не отправляли',
-      pendingTitle: 'Нужно проверить', noPending: 'Нет работ на проверку',
-      approve: 'Принять', reject: 'Отклонить', notePh: 'Комментарий (увидит фрилансер)',
-      approved: 'Принято', rejected: 'Отклонено',
-      newTask: 'Новое задание', titleUz: 'Название (узб.)', titleRu: 'Название (рус.)',
+      sent: 'Отправлено! Админ проверит.', full: 'Мест в этом задании не осталось', requirements: 'Требования',
+      status_pending: 'На проверке', status_approved: 'Принято', status_rejected: 'Отклонено', status_accepted: 'Принято',
+      yourLink: 'Ваша ссылка', adminNote: 'Комментарий админа', earned: 'Начислено',
+      noSubs: 'Вы ещё ничего не отправляли', goTasks: 'Смотреть задания',
+      bonusInfo: (p) => `По вашему уровню +${p}% бонус к каждому заданию`,
+      ratingTitle: 'Рейтинг', ratingSub: (m) => `за ${m}`, yourPlace: 'Ваше место',
+      noPlace: 'В этом месяце у вас пока нет принятых работ', noRating: 'В этом месяце рейтинг пока пуст', works: 'работ', you: 'Вы',
+      ratingHint: 'Рейтинг обновляется в начале каждого месяца. Учитываются только принятые работы.',
+      profileTitle: 'Профиль', lvl_bronze: 'Бронза', lvl_silver: 'Серебро', lvl_gold: 'Золото',
+      toNext: (lvl, n) => `До уровня «${lvl}» ещё ${n} работ`, maxLevel: 'Максимальный уровень!',
+      bonusLine: (p) => (p ? `+${p}% бонус к каждой работе` : 'На уровне «Серебро» откроется бонус +5%'),
+      m_ref: 'Пригласить друзей', m_ref_sub: 'Получайте 5% от баллов друга',
+      m_sugg: 'Мои предложения', m_sugg_sub: 'Предложите идею или тему',
+      m_help: 'Правила и помощь', m_help_sub: 'Как это работает, вопросы',
+      m_lang: 'Язык', payoutsTitle: 'История выплат', noPayouts: 'Выплат пока не было',
+      refTitle: 'Пригласить друзей', refLead: 'Поделитесь ссылкой. Если друг присоединится по ней, вы будете получать 5% баллов за каждую его принятую работу.',
+      yourLinkRef: 'Ваша ссылка', copy: 'Копировать', copied: 'Скопировано', share: 'Поделиться',
+      friendsCnt: 'Друзья', refEarned: 'Баллы от друзей', myFriends: 'Мои друзья', noFriends: 'Пока никто не присоединился',
+      shareText: 'PR Birja: пишите статьи и получайте баллы! Присоединяйтесь по моей ссылке:', joined: 'присоединился',
+      suggTitle: 'Мои предложения', suggLead: 'Отправьте идею: тему статьи, новую площадку или улучшение приложения.',
+      suggName: 'Тема предложения', suggDetails: 'Подробнее (необязательно)', suggSend: 'Отправить предложение', suggSent: 'Предложение отправлено',
+      noSugg: 'Вы ещё не отправляли предложений', mySugg: 'Отправленные предложения',
+      helpTitle: 'Правила и помощь', howTitle: 'Как это работает',
+      how1: ['Выберите задание', 'Внимательно прочитайте требования'],
+      how2: ['Напишите и опубликуйте статью', 'В своём аккаунте, на нужной площадке'],
+      how3: ['Отправьте ссылку', 'Админ проверит в течение 24 часов'],
+      how4: ['Получите баллы', 'После проверки баллы зачислятся на баланс'],
+      levelsTitle: 'Уровни', lvlRule_bronze: '0–4 работы · без бонуса', lvlRule_silver: '5–19 работ · бонус +5%', lvlRule_gold: '20+ работ · бонус +10%',
+      rulesTitle: 'Правила',
+      rules: [
+        'Пишите текст сами. Скопированный или полностью сгенерированный ИИ текст не принимается.',
+        'Статья должна оставаться на сайте минимум 14 дней. При удалении баллы могут быть списаны.',
+        'По одному заданию — одна ссылка.',
+        'Запрещены фейковые отзывы, спам и использование чужих аккаунтов.',
+      ],
+      faqTitle: 'Частые вопросы',
+      faq: [
+        ['Как баллы превращаются в деньги?', 'Выплату за баллы производит админ. После выплаты вы получите сообщение от бота.'],
+        ['Работу отклонили, что делать?', 'Прочитайте комментарий админа, исправьте и отправьте снова по тому же заданию.'],
+        ['Сколько ждать проверки?', 'Обычно в течение 24 часов.'],
+      ],
+      contactAdmin: 'Написать админу',
+      adminTitle: 'Админ-панель', a_review: 'Проверка', a_tasks: 'Задания', a_members: 'Фрилансеры', a_stats: 'Статистика', a_broadcast: 'Рассылка',
+      pendingTitle: 'Присланные ссылки', noPending: 'Нет работ на проверку', pendingSugg: 'Предложения', noPendingSugg: 'Новых предложений нет',
+      approve: 'Принять', reject: 'Отклонить', accept: 'Принять', notePh: 'Комментарий (увидит фрилансер)',
+      approved: 'Принято', rejected: 'Отклонено', accepted: 'Принято',
+      newTask: 'Новое задание', editTask: 'Редактировать задание', titleUz: 'Название (узб.)', titleRu: 'Название (рус.)',
       descUz: 'Требования (узб.)', descRu: 'Требования (рус.)', platform: 'Платформа',
-      pointsLabel: 'Баллы', slotsLabel: 'Кол-во мест', create: 'Добавить задание', created: 'Задание добавлено',
-      allTasks: 'Все задания', hide: 'Скрыть', show: 'Включить', hidden: 'Скрыто',
+      pointsLabel: 'Баллы', slotsLabel: 'Кол-во мест', create: 'Добавить задание', save: 'Сохранить', cancel: 'Отмена',
+      created: 'Задание добавлено', saved: 'Сохранено', deleted: 'Удалено',
+      allTasks: 'Все задания', hide: 'Скрыть', show: 'Включить', hidden: 'Скрыто', edit: 'Изменить', del: 'Удалить',
+      confirmDelete: 'Удалить задание?',
+      membersTitle: 'Фрилансеры', searchPh: 'Имя или @username', friends: 'друзей', invitedBy: 'Пригласил(а)',
+      payBtn: (n) => `Выплачено ${n} баллов`, confirmPay: (n, name) => `${name}: отметить ${n} баллов как выплаченные? Баланс станет 0.`,
+      paidOk: 'Выплата отмечена', noMembers: 'Фрилансеров пока нет', unpaid: 'Не выплачено',
+      st_members: 'Фрилансеры', st_members_7d: 'За 7 дней', st_active: 'Активные (отправляли)', st_tasks: 'Активные задания',
+      st_pending: 'На проверке', st_approved: 'Принято', st_rejected: 'Отклонено', st_awarded: 'Начислено баллов',
+      st_unpaid: 'Не выплачено баллов', st_paid: 'Выплачено баллов', st_refs: 'Пришли по рефералке', st_sugg: 'Новые предложения',
+      refTreeTitle: 'Рефералы: кто кого пригласил', noRefs: 'По реферальным ссылкам пока никто не пришёл',
+      bcTitle: 'Рассылка всем фрилансерам', bcLead: 'Сообщение будет отправлено каждому пользователю через бота.', bcPh: 'Текст сообщения…',
+      bcSend: 'Отправить', bcConfirm: 'Отправить рассылку всем пользователям?', bcDone: (s, t) => `Отправлено ${s} из ${t}`,
       openInTg: 'Откройте это приложение через Telegram-бота.',
-      err_BAD_URL: 'Ссылка должна начинаться с https://',
-      err_SLOTS_FULL: 'Места закончились', err_ALREADY: 'Вы уже отправили работу по этому заданию',
-      err_INACTIVE: 'Задание закрыто', err_NOT_PENDING: 'Эта работа уже проверена',
-      err_AUTH: 'Ошибка входа. Закройте и откройте приложение снова', err_FORBIDDEN: 'Нет доступа',
-      err_FIELDS: 'Заполните поля правильно', err_default: 'Произошла ошибка. Попробуйте ещё раз',
+      err_BAD_URL: 'Ссылка должна начинаться с https://', err_SLOTS_FULL: 'Места закончились',
+      err_ALREADY: 'Вы уже отправили работу по этому заданию', err_INACTIVE: 'Задание закрыто',
+      err_NOT_PENDING: 'Это уже рассмотрено', err_AUTH: 'Ошибка входа. Закройте и откройте приложение снова',
+      err_FORBIDDEN: 'Нет доступа', err_FIELDS: 'Заполните поля правильно', err_TOO_MANY: 'Дождитесь рассмотрения прошлых предложений',
+      err_HAS_SUBS: 'По заданию уже есть работы. Удалить нельзя — скройте его.', err_NOTHING: 'Нет баллов к выплате',
+      err_default: 'Произошла ошибка. Попробуйте ещё раз',
+      months: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
     },
   };
 
+  // ======================= Ikonkalar =======================
+  const P = {
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    check: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8S10.5 3 8 4s0 4 4 4zm0 0s1.5-5 4-4 0 4-4 4z"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',
+    chev: '<path d="M9 18l6-6-6-6"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+    share: '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/>',
+    send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+    inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+    star: '<path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.5 2.4 3.5 5.2"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  };
+  const icon = (name, size) => `<svg width="${size || 20}" height="${size || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
+
+  // ======================= Holat =======================
   const S = {
-    lang: 'uz', points: 0, isAdmin: false, tab: 'tasks', openTask: null,
-    tasks: [], subs: [], pending: [], adminTasks: [],
+    lang: 'uz', me: null, isAdmin: false, botUsername: '', adminUsername: '',
+    tab: 'home', page: null, openTask: null, filter: 'all', mineFilter: 'all',
+    tasks: [], subs: [], rating: null, profile: null, suggestions: [],
+    adminSec: 'review', admin: { pending: null, tasks: [], members: [], stats: null }, editTaskId: null, memberQuery: '',
   };
 
-  const t = (k) => (I18N[S.lang] && I18N[S.lang][k]) || I18N.uz[k] || k;
+  const t = (k) => {
+    const v = I18N[S.lang][k];
+    return v === undefined ? I18N.uz[k] : v;
+  };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const L = (o, f) => (o && (o[f + '_' + S.lang] || o[f + '_uz'])) || '';
   const errText = (e) => (I18N[S.lang]['err_' + (e && e.code)] ? t('err_' + e.code) : t('err_default'));
+  const fmt = (n) => Number(n || 0).toLocaleString('ru-RU');
+  const fmtDate = (iso) => {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+  };
+  const initials = (name) => (String(name || '?').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+
+  function levelOf(cnt) {
+    const c = Number(cnt || 0);
+    if (c >= 20) return { key: 'gold', pct: 10, next: null, progress: 1 };
+    if (c >= 5) return { key: 'silver', pct: 5, next: 'gold', need: 20 - c, progress: (c - 5) / 15 };
+    return { key: 'bronze', pct: 0, next: 'silver', need: 5 - c, progress: c / 5 };
+  }
+  const lvlBadge = (cnt) => {
+    const l = levelOf(cnt);
+    return `<span class="lvl ${l.key}">${icon('star', 13)}${esc(t('lvl_' + l.key))}</span>`;
+  };
 
   function toast(msg, isErr) {
     $toast.textContent = msg;
@@ -73,7 +235,19 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { $toast.className = ''; }, 2600);
   }
+  function confirmDlg(msg) {
+    return new Promise((resolve) => {
+      if (tg.showConfirm) {
+        try { tg.showConfirm(msg, (ok) => resolve(!!ok)); return; } catch (_) { /* eski versiya */ }
+      }
+      resolve(window.confirm(msg));
+    });
+  }
+  function haptic(kind) {
+    try { if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(kind); } catch (_) { /* yo'q */ }
+  }
 
+  // ======================= Server =======================
   async function api(action, payload) {
     const r = await fetch('/api/app', {
       method: 'POST',
@@ -88,197 +262,417 @@
 
   async function loadTasks() {
     const d = await api('tasks');
-    S.tasks = d.tasks; S.subs = d.subs; S.points = d.points;
+    S.tasks = d.tasks; S.subs = d.subs;
+    if (d.me) S.me = d.me;
   }
-  async function loadAdmin() {
-    const res = await Promise.all([api('adminPending'), api('adminTasks')]);
-    S.pending = res[0]; S.adminTasks = res[1];
+  const loaders = {
+    home: loadTasks,
+    mine: loadTasks,
+    rating: async () => { S.rating = await api('rating'); },
+    profile: async () => { const r = await Promise.all([loadTasks(), api('profile')]); S.profile = r[1]; },
+    admin: () => loadAdminSec(),
+  };
+  async function loadAdminSec() {
+    const sec = S.adminSec;
+    if (sec === 'review') S.admin.pending = await api('adminPending');
+    else if (sec === 'tasks') S.admin.tasks = await api('adminTasks');
+    else if (sec === 'members') S.admin.members = await api('adminMembers');
+    else if (sec === 'stats') {
+      const r = await Promise.all([api('adminStats'), api('adminMembers')]);
+      S.admin.stats = r[0]; S.admin.members = r[1];
+    }
   }
 
   const subFor = (taskId) => S.subs.find((s) => s.task_id === taskId);
-  const badge = (status) => `<span class="badge ${esc(status)}">${esc(t('status_' + status))}</span>`;
+  const statusBadge = (status) => `<span class="badge ${esc(status)}">${esc(t('status_' + status))}</span>`;
+  const empty = (iconName, text, extra) => `<div class="empty">${icon(iconName, 44)}<div>${esc(text)}</div>${extra || ''}</div>`;
 
-  // ---------- Ko'rinishlar ----------
-  function viewHeader() {
-    return `
-      <header class="top">
-        <div class="brand">PR Birja</div>
-        <div class="top-right">
-          <span class="pill">${esc(S.points)} ${esc(t('points'))}</span>
-          <div class="lang" role="group" aria-label="Til / Язык">
-            <button data-act="lang" data-v="uz" class="${S.lang === 'uz' ? 'on' : ''}">UZ</button>
-            <button data-act="lang" data-v="ru" class="${S.lang === 'ru' ? 'on' : ''}">RU</button>
-          </div>
-        </div>
-      </header>`;
+  // ======================= Ko'rinishlar =======================
+  function viewLang() {
+    return `<div class="lang" role="group" aria-label="Til / Язык">
+      <button data-act="lang" data-v="uz" class="${S.lang === 'uz' ? 'on' : ''}">UZ</button>
+      <button data-act="lang" data-v="ru" class="${S.lang === 'ru' ? 'on' : ''}">RU</button></div>`;
+  }
+  function viewTop(title, sub) {
+    return `<header class="top"><div class="top-left">
+      ${sub ? `<span class="hello">${esc(sub)}</span>` : ''}<h1 class="page-title">${esc(title)}</h1></div>${viewLang()}</header>`;
   }
 
-  function viewTabs() {
-    const tabs = [['tasks', t('tabTasks')], ['mine', t('tabMine')]];
-    if (S.isAdmin) tabs.push(['admin', t('tabAdmin')]);
-    return `<nav class="tabs">${tabs.map(([k, label]) =>
-      `<button data-act="tab" data-v="${k}" class="${S.tab === k ? 'on' : ''}">${esc(label)}</button>`).join('')}</nav>`;
-  }
+  // ---------- Bosh sahifa ----------
+  function viewHome() {
+    const me = S.me || {};
+    const pending = S.subs.filter((s) => s.status === 'pending').length;
+    const lvl = levelOf(me.approved_count);
+    const platforms = [...new Set(S.tasks.map((x) => x.platform).filter(Boolean))];
+    if (S.filter !== 'all' && !platforms.includes(S.filter)) S.filter = 'all';
+    const list = S.filter === 'all' ? S.tasks : S.tasks.filter((x) => x.platform === S.filter);
 
-  function viewTasks() {
-    if (!S.tasks.length) return `<div class="empty">${esc(t('noTasks'))}</div>`;
-    return `<div class="list">${S.tasks.map((task) => {
+    const head = `<header class="top"><div class="top-left">
+        <span class="hello">${esc(t('hello'))}, ${esc(me.first_name || '')} 👋</span>
+        <h1 class="page-title">PR Birja</h1></div>
+        <div class="row-start">${lvlBadge(me.approved_count)}${viewLang()}</div></header>`;
+
+    const hero = `<div class="hero">
+        <span class="hero-label">${esc(t('balance'))}</span>
+        <div class="hero-value">${fmt(me.points)}<small>${esc(t('points'))}</small></div>
+        <div class="hero-grid">
+          <div class="hero-tile"><b>${fmt(me.approved_count)}</b><span>${esc(t('approvedCnt'))}</span></div>
+          <div class="hero-tile"><b>${fmt(pending)}</b><span>${esc(t('pendingCnt'))}</span></div>
+          <div class="hero-tile"><b>${fmt(me.paid_total)}</b><span>${esc(t('paidTotal'))}</span></div>
+        </div></div>`;
+
+    const chips = platforms.length ? `<div class="chips">
+        <button class="chip ${S.filter === 'all' ? 'on' : ''}" data-act="filter" data-v="all">${esc(t('all'))}</button>
+        ${platforms.map((p) => `<button class="chip ${S.filter === p ? 'on' : ''}" data-act="filter" data-v="${esc(p)}">${esc(p)}</button>`).join('')}
+      </div>` : '';
+
+    const cards = list.length ? `<div class="stack">${list.map((task) => {
       const sub = subFor(task.id);
-      return `
-        <button class="card" data-act="open" data-id="${task.id}">
-          <div class="row">
-            ${task.platform ? `<span class="tag">${esc(task.platform)}</span>` : '<span></span>'}
-            <span class="points">+${esc(task.points)} ${esc(t('points'))}</span>
-          </div>
+      const bonus = lvl.pct ? Math.floor(task.points * lvl.pct / 100) : 0;
+      return `<button class="card" data-act="open" data-id="${task.id}">
+          <div class="row">${task.platform ? `<span class="tag">${esc(task.platform)}</span>` : '<span></span>'}
+            <span class="points">+${fmt(task.points + bonus)} ${esc(t('points'))}</span></div>
           <div class="title">${esc(L(task, 'title'))}</div>
-          <div class="row">
-            <span class="meta">${esc(task.taken)}/${esc(task.slots)} ${esc(t('slots'))}</span>
-            ${sub ? badge(sub.status) : ''}
-          </div>
-        </button>`;
-    }).join('')}</div>`;
+          <div class="row"><span class="meta"><span>${icon('users', 14)}${fmt(task.taken)}/${fmt(task.slots)} ${esc(t('slots'))}</span></span>
+            ${sub ? statusBadge(sub.status) : ''}</div></button>`;
+    }).join('')}</div>` : empty('inbox', S.tasks.length ? t('noTasksFilter') : t('noTasks'));
+
+    return head + hero + chips + `<div class="section">${esc(t('newTasks'))}<small>${list.length}</small></div>` + cards;
   }
 
+  // ---------- Topshiriq sahifasi ----------
   function viewSubmitForm(label) {
-    return `
-      <div class="card">
-        <div class="title">${esc(t('submitTitle'))}</div>
+    return `<div class="card"><div class="title">${esc(t('submitTitle'))}</div>
         <label>${esc(t('linkLabel'))}<input id="f-url" type="url" inputmode="url" placeholder="https://"></label>
         <label>${esc(t('commentLabel'))}<textarea id="f-comment" rows="2"></textarea></label>
-        <button class="btn" data-act="submit">${esc(label)}</button>
-      </div>`;
+        <button class="btn block" data-act="submit">${icon('send', 18)}${esc(label)}</button></div>`;
   }
-
   function viewTask(task) {
     const sub = subFor(task.id);
+    const lvl = levelOf(S.me && S.me.approved_count);
     const full = task.taken >= task.slots;
+    const noteHtml = (s) => (s.admin_note ? `<div class="note"><b>${esc(t('adminNote'))}:</b> ${esc(s.admin_note)}</div>` : '');
     let bottom;
     if (sub && sub.status !== 'rejected') {
-      bottom = `
-        <div class="card">
-          <div class="row"><span class="title">${esc(t('yourLink'))}</span>${badge(sub.status)}</div>
+      bottom = `<div class="card"><div class="row"><span class="title">${esc(t('yourLink'))}</span>${statusBadge(sub.status)}</div>
           <button class="link-btn" data-act="link" data-url="${esc(sub.url)}">${esc(sub.url)}</button>
-          ${sub.admin_note ? `<div class="note"><b>${esc(t('adminNote'))}:</b> ${esc(sub.admin_note)}</div>` : ''}
-        </div>`;
+          ${sub.status === 'approved' ? `<div class="meta">${esc(t('earned'))}: <b class="points">+${fmt(sub.awarded)}</b></div>` : ''}${noteHtml(sub)}</div>`;
     } else if (sub) {
-      bottom = `
-        <div class="card">
-          <div class="row"><span class="title">${esc(t('yourLink'))}</span>${badge(sub.status)}</div>
-          ${sub.admin_note ? `<div class="note"><b>${esc(t('adminNote'))}:</b> ${esc(sub.admin_note)}</div>` : ''}
-        </div>${viewSubmitForm(t('resend'))}`;
+      bottom = `<div class="card"><div class="row"><span class="title">${esc(t('yourLink'))}</span>${statusBadge(sub.status)}</div>${noteHtml(sub)}</div>${viewSubmitForm(t('resend'))}`;
     } else if (full) {
       bottom = `<div class="warn-box">${esc(t('full'))}</div>`;
     } else {
       bottom = viewSubmitForm(t('send'));
     }
-
-    return `
-      <div class="list">
-        <div class="card">
-          <div class="row">
-            ${task.platform ? `<span class="tag">${esc(task.platform)}</span>` : '<span></span>'}
-            <span class="points">+${esc(task.points)} ${esc(t('points'))}</span>
-          </div>
-          <h1 class="h1">${esc(L(task, 'title'))}</h1>
-          <div class="meta">${esc(task.taken)}/${esc(task.slots)} ${esc(t('slots'))}</div>
-          ${L(task, 'desc') ? `<div class="desc">${esc(L(task, 'desc'))}</div>` : ''}
-        </div>
-        ${bottom}
-      </div>`;
+    return `<div class="stack">
+      <div class="card">
+        <div class="row">${task.platform ? `<span class="tag">${esc(task.platform)}</span>` : '<span></span>'}
+          <span class="points">+${fmt(task.points)} ${esc(t('points'))}</span></div>
+        <h1 class="h1">${esc(L(task, 'title'))}</h1>
+        <div class="meta"><span>${icon('users', 14)}${fmt(task.taken)}/${fmt(task.slots)} ${esc(t('slots'))}</span></div>
+        ${lvl.pct ? `<div class="info-box">${icon('star', 16)}<span>${esc(t('bonusInfo')(lvl.pct))}</span></div>` : ''}
+      </div>
+      ${L(task, 'desc') ? `<div class="card"><div class="title">${esc(t('requirements'))}</div><div class="desc">${esc(L(task, 'desc'))}</div></div>` : ''}
+      ${bottom}</div>`;
   }
 
+  // ---------- Ishlarim ----------
   function viewMine() {
-    if (!S.subs.length) return `<div class="empty">${esc(t('noSubs'))}</div>`;
-    return `<div class="list">${S.subs.map((s) => `
+    const filters = ['all', 'pending', 'approved', 'rejected'];
+    const list = S.mineFilter === 'all' ? S.subs : S.subs.filter((s) => s.status === S.mineFilter);
+    const seg = `<div class="seg">${filters.map((f) => {
+      const n = f === 'all' ? S.subs.length : S.subs.filter((s) => s.status === f).length;
+      return `<button data-act="mineFilter" data-v="${f}" class="${S.mineFilter === f ? 'on' : ''}">${esc(f === 'all' ? t('all') : t('status_' + f))} · ${n}</button>`;
+    }).join('')}</div>`;
+    const body = list.length ? `<div class="stack" style="margin-top:12px">${list.map((s) => `
       <div class="card">
-        <div class="row"><span class="title">${esc(L(s.tasks, 'title'))}</span>${badge(s.status)}</div>
+        <div class="row"><span class="title">${esc(L(s.tasks, 'title'))}</span>${statusBadge(s.status)}</div>
+        <div class="meta"><span>${icon('clock', 14)}${esc(fmtDate(s.created_at))}</span>
+          ${s.tasks && s.tasks.platform ? `<span class="tag">${esc(s.tasks.platform)}</span>` : ''}
+          ${s.status === 'approved' ? `<b class="points">+${fmt(s.awarded)}</b>` : ''}</div>
         <button class="link-btn" data-act="link" data-url="${esc(s.url)}">${esc(s.url)}</button>
         ${s.admin_note ? `<div class="note"><b>${esc(t('adminNote'))}:</b> ${esc(s.admin_note)}</div>` : ''}
         ${s.status === 'rejected' ? `<button class="btn ghost small" data-act="open" data-id="${s.task_id}">${esc(t('resend'))}</button>` : ''}
-      </div>`).join('')}</div>`;
+      </div>`).join('')}</div>`
+      : empty('inbox', t('noSubs'), S.subs.length ? '' : `<button class="btn ghost small" data-act="tab" data-v="home">${esc(t('goTasks'))}</button>`);
+    return viewTop(t('nav_mine')) + seg + body;
   }
 
+  // ---------- Reyting ----------
+  function viewRating() {
+    const month = t('months')[new Date().getMonth()];
+    const head = viewTop(t('ratingTitle'), t('ratingSub')(month));
+    if (!S.rating) return head + '<div class="splash"><div class="spinner"></div></div>';
+    const me = S.rating.me;
+    const myCard = `<div class="hero" style="gap:10px">
+        <span class="hero-label">${esc(t('yourPlace'))}</span>
+        ${me ? `<div class="row" style="position:relative;z-index:1"><div class="hero-value">#${fmt(me.rnk)}</div>
+            <div style="text-align:right"><b style="font-size:18px">${fmt(me.pts)} ${esc(t('points'))}</b><div class="hero-label">${fmt(me.cnt)} ${esc(t('works'))}</div></div></div>`
+        : `<div style="position:relative;z-index:1;font-weight:600">${esc(t('noPlace'))}</div>`}</div>`;
+    const top = S.rating.top || [];
+    const list = top.length ? `<div class="card" style="gap:0">${top.map((r) => {
+      const isMe = S.me && r.user_id === S.me.id;
+      return `<div class="list-row ${isMe ? 'me' : ''}">
+          <span class="rank ${r.rnk <= 3 ? 'r' + r.rnk : ''}">${fmt(r.rnk)}</span>
+          <span class="avatar sm">${esc(initials(r.first_name))}</span>
+          <div class="grow"><div class="ellipsis" style="font-weight:600">${esc(isMe ? t('you') : r.first_name)}</div>
+            <div class="muted">${fmt(r.cnt)} ${esc(t('works'))}</div></div>
+          <b class="points">${fmt(r.pts)}</b></div>`;
+    }).join('')}</div>` : empty('trophy', t('noRating'));
+    return head + myCard + `<div class="section">${esc(t('nav_rating'))}<small>TOP ${top.length}</small></div>` + list
+      + `<p class="muted" style="margin-top:12px">${esc(t('ratingHint'))}</p>`;
+  }
+
+  // ---------- Profil ----------
+  function viewProfile() {
+    const me = S.me || {};
+    const l = levelOf(me.approved_count);
+    const p = S.profile || { friends: [], payouts: [] };
+    const card = `<div class="card">
+        <div class="row-start"><span class="avatar">${esc(initials(me.first_name))}</span>
+          <div class="grow"><div class="title ellipsis">${esc(me.first_name || '')}</div>
+            <div class="muted">${me.username ? '@' + esc(me.username) : ''}</div></div>${lvlBadge(me.approved_count)}</div>
+        <div class="divider"></div>
+        <div class="row muted"><span>${esc(l.next ? t('toNext')(t('lvl_' + l.next), l.need) : t('maxLevel'))}</span></div>
+        <div class="progress"><div style="width:${Math.round(l.progress * 100)}%"></div></div>
+        <div class="muted">${esc(t('bonusLine')(l.pct))}</div></div>`;
+    const tiles = `<div class="grid3" style="margin-top:12px">
+        <div class="tile"><b>${fmt(me.points)}</b><span>${esc(t('points'))}</span></div>
+        <div class="tile"><b>${fmt(me.approved_count)}</b><span>${esc(t('approvedCnt'))}</span></div>
+        <div class="tile"><b>${fmt(me.paid_total)}</b><span>${esc(t('paidTotal'))}</span></div></div>`;
+    const item = (page, ic, title, sub) => `<button class="menu-item" data-act="page" data-v="${page}">
+        <span class="menu-icon">${icon(ic)}</span><span class="menu-text"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
+        <span class="chev">${icon('chev', 18)}</span></button>`;
+    const menu = `<div class="menu" style="margin-top:12px">
+        ${item('referral', 'gift', t('m_ref'), `${t('m_ref_sub')} · ${p.friends.length} ${t('friends')}`)}
+        ${item('suggest', 'bulb', t('m_sugg'), t('m_sugg_sub'))}
+        ${item('help', 'help', t('m_help'), t('m_help_sub'))}</div>`;
+    const payouts = p.payouts.length ? `<div class="card" style="gap:0">${p.payouts.map((x) => `
+        <div class="list-row"><span class="menu-icon">${icon('check', 18)}</span>
+          <div class="grow"><div style="font-weight:600">${fmt(x.amount)} ${esc(t('points'))}</div>
+          <div class="muted">${esc(fmtDate(x.created_at))}${x.note ? ' · ' + esc(x.note) : ''}</div></div></div>`).join('')}</div>`
+      : `<div class="card muted">${esc(t('noPayouts'))}</div>`;
+    return viewTop(t('profileTitle')) + card + tiles + menu + `<div class="section">${esc(t('payoutsTitle'))}</div>` + payouts;
+  }
+
+  // ---------- Referal ----------
+  function refLink() {
+    return S.botUsername && S.me ? `https://t.me/${S.botUsername}?start=ref_${S.me.id}` : '';
+  }
+  function viewReferral() {
+    const p = S.profile || { friends: [] };
+    const link = refLink();
+    return `<div class="stack">
+      <div class="card"><span class="menu-icon">${icon('gift')}</span>
+        <h1 class="h1">${esc(t('refTitle'))}</h1><div class="muted">${esc(t('refLead'))}</div>
+        <div class="ref-box" id="ref-link">${esc(link)}</div>
+        <div class="btns"><button class="btn ghost" data-act="copyRef">${icon('copy', 18)}${esc(t('copy'))}</button>
+          <button class="btn" data-act="shareRef">${icon('share', 18)}${esc(t('share'))}</button></div></div>
+      <div class="grid2"><div class="tile"><b>${fmt(p.friends.length)}</b><span>${esc(t('friendsCnt'))}</span></div>
+        <div class="tile"><b>${fmt(S.me && S.me.ref_earned)}</b><span>${esc(t('refEarned'))}</span></div></div>
+      <div class="section" style="margin:10px 0 0">${esc(t('myFriends'))}</div>
+      ${p.friends.length ? `<div class="card" style="gap:0">${p.friends.map((f) => `
+        <div class="list-row"><span class="avatar sm">${esc(initials(f.first_name))}</span>
+          <div class="grow"><div class="ellipsis" style="font-weight:600">${esc(f.first_name)}</div>
+          <div class="muted">${esc(fmtDate(f.created_at))} ${esc(t('joined'))}</div></div>${lvlBadge(f.approved_count)}</div>`).join('')}</div>`
+        : empty('users', t('noFriends'))}</div>`;
+  }
+
+  // ---------- Takliflar ----------
+  function viewSuggest() {
+    const list = S.suggestions || [];
+    return `<div class="stack">
+      <div class="card"><span class="menu-icon">${icon('bulb')}</span>
+        <h1 class="h1">${esc(t('suggTitle'))}</h1><div class="muted">${esc(t('suggLead'))}</div>
+        <label>${esc(t('suggName'))}<input id="s-title" maxlength="200"></label>
+        <label>${esc(t('suggDetails'))}<textarea id="s-details" rows="3" maxlength="2000"></textarea></label>
+        <button class="btn block" data-act="suggest">${icon('send', 18)}${esc(t('suggSend'))}</button></div>
+      <div class="section" style="margin:10px 0 0">${esc(t('mySugg'))}</div>
+      ${list.length ? list.map((s) => `<div class="card">
+          <div class="row"><span class="title">${esc(s.title)}</span>${statusBadge(s.status)}</div>
+          ${s.details ? `<div class="desc muted">${esc(s.details)}</div>` : ''}
+          <div class="muted">${esc(fmtDate(s.created_at))}</div>
+          ${s.admin_note ? `<div class="note"><b>${esc(t('adminNote'))}:</b> ${esc(s.admin_note)}</div>` : ''}</div>`).join('')
+        : empty('bulb', t('noSugg'))}</div>`;
+  }
+
+  // ---------- Yordam ----------
+  function viewHelp() {
+    const steps = ['how1', 'how2', 'how3', 'how4'].map((k, i) => `<div class="step"><span class="step-n">${i + 1}</span>
+        <div><b>${esc(t(k)[0])}</b><span>${esc(t(k)[1])}</span></div></div>`).join('');
+    const levels = ['bronze', 'silver', 'gold'].map((k) => `<div class="row"><span class="lvl ${k}">${icon('star', 13)}${esc(t('lvl_' + k))}</span>
+        <span class="muted">${esc(t('lvlRule_' + k))}</span></div>`).join('');
+    const rules = t('rules').map((r) => `<div class="step"><span class="menu-icon" style="width:28px;height:28px">${icon('check', 16)}</span><span style="font-size:14px">${esc(r)}</span></div>`).join('');
+    const faq = t('faq').map((f) => `<details><summary>${esc(f[0])}<span class="chev">${icon('chev', 16)}</span></summary><p>${esc(f[1])}</p></details>`).join('');
+    return `<div class="stack">
+      <h1 class="h1">${esc(t('helpTitle'))}</h1>
+      <div class="card"><div class="title">${esc(t('howTitle'))}</div>${steps}</div>
+      <div class="card"><div class="title">${esc(t('levelsTitle'))}</div>${levels}</div>
+      <div class="card"><div class="title">${esc(t('rulesTitle'))}</div>${rules}</div>
+      <div class="card"><div class="title">${esc(t('faqTitle'))}</div>${faq}</div>
+      ${S.adminUsername ? `<button class="btn block" data-act="contact">${icon('send', 18)}${esc(t('contactAdmin'))}</button>` : ''}</div>`;
+  }
+
+  // ---------- Admin ----------
   function viewAdmin() {
-    const pending = S.pending.length
-      ? S.pending.map((p) => {
-        const m = p.members || {};
-        const who = (m.first_name || '') + (m.username ? ' (@' + m.username + ')' : '');
-        return `
-          <div class="card">
-            <div class="row"><span class="title">${esc(L(p.tasks, 'title'))}</span><span class="points">+${esc(p.tasks && p.tasks.points)}</span></div>
-            <div class="meta">${esc(who)}</div>
-            <button class="link-btn" data-act="link" data-url="${esc(p.url)}">${esc(p.url)}</button>
-            ${p.comment ? `<div class="note">${esc(p.comment)}</div>` : ''}
-            <input id="note-${p.id}" placeholder="${esc(t('notePh'))}">
-            <div class="btns">
-              <button class="btn ok" data-act="review" data-id="${p.id}" data-ok="1">${esc(t('approve'))}</button>
-              <button class="btn bad" data-act="review" data-id="${p.id}" data-ok="0">${esc(t('reject'))}</button>
-            </div>
-          </div>`;
-      }).join('')
-      : `<div class="empty">${esc(t('noPending'))}</div>`;
+    const pend = S.admin.pending;
+    const pendCount = pend ? pend.subs.length + pend.suggestions.length : 0;
+    const secs = ['review', 'tasks', 'members', 'stats', 'broadcast'];
+    const seg = `<div class="seg">${secs.map((s) => `<button data-act="adminSec" data-v="${s}" class="${S.adminSec === s ? 'on' : ''}">${esc(t('a_' + s))}${s === 'review' && pendCount ? `<span class="count">${pendCount}</span>` : ''}</button>`).join('')}</div>`;
+    let body = '';
+    if (S.adminSec === 'review') body = viewAdminReview();
+    else if (S.adminSec === 'tasks') body = viewAdminTasks();
+    else if (S.adminSec === 'members') body = viewAdminMembers();
+    else if (S.adminSec === 'stats') body = viewAdminStats();
+    else body = viewAdminBroadcast();
+    return viewTop(t('adminTitle')) + seg + body;
+  }
+  const who = (m) => (m ? (m.first_name || '') + (m.username ? ' (@' + m.username + ')' : '') : '');
 
-    const all = S.adminTasks.map((task) => `
-      <div class="card">
-        <div class="row"><span class="title">${esc(L(task, 'title'))}</span><span class="points">+${esc(task.points)}</span></div>
-        <div class="row">
-          <span class="meta">${esc(task.taken)}/${esc(task.slots)} ${esc(t('slots'))}${task.active ? '' : ' · ' + esc(t('hidden'))}</span>
-          <button class="btn ghost small" data-act="toggle" data-id="${task.id}" data-v="${task.active ? '0' : '1'}">${esc(task.active ? t('hide') : t('show'))}</button>
-        </div>
-      </div>`).join('');
-
-    return `
-      <div class="h2">${esc(t('pendingTitle'))} (${S.pending.length})</div>
-      <div class="list">${pending}</div>
-
-      <div class="h2">${esc(t('newTask'))}</div>
-      <div class="card">
-        <label>${esc(t('titleUz'))}<input id="n-title_uz" maxlength="200"></label>
-        <label>${esc(t('titleRu'))}<input id="n-title_ru" maxlength="200"></label>
-        <label>${esc(t('descUz'))}<textarea id="n-desc_uz" rows="3" maxlength="3000"></textarea></label>
-        <label>${esc(t('descRu'))}<textarea id="n-desc_ru" rows="3" maxlength="3000"></textarea></label>
-        <label>${esc(t('platform'))}<input id="n-platform" list="platforms" maxlength="60" placeholder="Medium"></label>
-        <datalist id="platforms">
-          <option value="Medium"><option value="LinkedIn"><option value="Substack"><option value="Quora">
-          <option value="Press-reliz"><option value="Vocal.media"><option value="YouTube"><option value="Tarjima">
-        </datalist>
-        <div class="grid2">
-          <label>${esc(t('pointsLabel'))}<input id="n-points" type="number" min="0" inputmode="numeric" value="10"></label>
-          <label>${esc(t('slotsLabel'))}<input id="n-slots" type="number" min="1" inputmode="numeric" value="5"></label>
-        </div>
-        <button class="btn" data-act="create">${esc(t('create'))}</button>
-      </div>
-
-      <div class="h2">${esc(t('allTasks'))}</div>
-      <div class="list">${all || `<div class="empty">${esc(t('noTasks'))}</div>`}</div>`;
+  function viewAdminReview() {
+    const pend = S.admin.pending;
+    if (!pend) return '<div class="splash"><div class="spinner"></div></div>';
+    const subs = pend.subs.length ? pend.subs.map((p) => `<div class="card">
+        <div class="row"><span class="title">${esc(L(p.tasks, 'title'))}</span><span class="points">+${fmt(p.tasks && p.tasks.points)}</span></div>
+        <div class="meta"><span>${icon('user', 14)}${esc(who(p.members))}</span><span>${icon('clock', 14)}${esc(fmtDate(p.created_at))}</span></div>
+        <button class="link-btn" data-act="link" data-url="${esc(p.url)}">${esc(p.url)}</button>
+        ${p.comment ? `<div class="note">${esc(p.comment)}</div>` : ''}
+        <input id="note-${p.id}" placeholder="${esc(t('notePh'))}">
+        <div class="btns"><button class="btn ok" data-act="review" data-id="${p.id}" data-ok="1">${esc(t('approve'))}</button>
+          <button class="btn bad" data-act="review" data-id="${p.id}" data-ok="0">${esc(t('reject'))}</button></div></div>`).join('')
+      : empty('check', t('noPending'));
+    const sugg = pend.suggestions.length ? pend.suggestions.map((s) => `<div class="card">
+        <div class="row-start"><span class="menu-icon">${icon('bulb', 18)}</span><span class="title">${esc(s.title)}</span></div>
+        ${s.details ? `<div class="desc">${esc(s.details)}</div>` : ''}
+        <div class="meta"><span>${icon('user', 14)}${esc(who(s.members))}</span><span>${icon('clock', 14)}${esc(fmtDate(s.created_at))}</span></div>
+        <input id="snote-${s.id}" placeholder="${esc(t('notePh'))}">
+        <div class="btns"><button class="btn ok" data-act="reviewSugg" data-id="${s.id}" data-ok="1">${esc(t('accept'))}</button>
+          <button class="btn bad" data-act="reviewSugg" data-id="${s.id}" data-ok="0">${esc(t('reject'))}</button></div></div>`).join('')
+      : `<div class="card muted">${esc(t('noPendingSugg'))}</div>`;
+    return `<div class="section">${esc(t('pendingTitle'))}<small>${pend.subs.length}</small></div><div class="stack">${subs}</div>
+      <div class="section">${esc(t('pendingSugg'))}<small>${pend.suggestions.length}</small></div><div class="stack">${sugg}</div>`;
   }
 
+  function viewAdminTasks() {
+    const editing = S.editTaskId != null ? S.admin.tasks.find((x) => x.id === S.editTaskId) : null;
+    if (S.editTaskId != null && !editing) S.editTaskId = null;
+    const v = editing || { title_uz: '', title_ru: '', desc_uz: '', desc_ru: '', platform: '', points: 10, slots: 5 };
+    const form = `<div class="card" id="task-form">
+        <div class="title">${esc(editing ? t('editTask') : t('newTask'))}</div>
+        <label>${esc(t('titleUz'))}<input id="n-title_uz" maxlength="200" value="${esc(v.title_uz)}"></label>
+        <label>${esc(t('titleRu'))}<input id="n-title_ru" maxlength="200" value="${esc(v.title_ru)}"></label>
+        <label>${esc(t('descUz'))}<textarea id="n-desc_uz" rows="3" maxlength="3000">${esc(v.desc_uz)}</textarea></label>
+        <label>${esc(t('descRu'))}<textarea id="n-desc_ru" rows="3" maxlength="3000">${esc(v.desc_ru)}</textarea></label>
+        <label>${esc(t('platform'))}<input id="n-platform" list="platforms" maxlength="60" placeholder="Medium" value="${esc(v.platform)}"></label>
+        <datalist id="platforms">${['Medium', 'LinkedIn', 'Substack', 'Quora', 'Press-reliz', 'Vocal.media', 'YouTube', 'Tarjima'].map((x) => `<option value="${x}">`).join('')}</datalist>
+        <div class="grid2"><label>${esc(t('pointsLabel'))}<input id="n-points" type="number" min="0" inputmode="numeric" value="${esc(v.points)}"></label>
+          <label>${esc(t('slotsLabel'))}<input id="n-slots" type="number" min="1" inputmode="numeric" value="${esc(v.slots)}"></label></div>
+        ${editing
+          ? `<div class="btns"><button class="btn" data-act="saveTask">${esc(t('save'))}</button><button class="btn ghost" data-act="cancelEdit">${esc(t('cancel'))}</button></div>`
+          : `<button class="btn block" data-act="create">${esc(t('create'))}</button>`}</div>`;
+    const list = S.admin.tasks.length ? S.admin.tasks.map((task) => `<div class="card">
+        <div class="row"><span class="title">${esc(L(task, 'title'))}</span><span class="points">+${fmt(task.points)}</span></div>
+        <div class="meta">${task.platform ? `<span class="tag">${esc(task.platform)}</span>` : ''}
+          <span>${icon('users', 14)}${fmt(task.taken)}/${fmt(task.slots)}</span>${task.active ? '' : `<span class="badge rejected">${esc(t('hidden'))}</span>`}</div>
+        <div class="btns"><button class="btn ghost small" data-act="editTask" data-id="${task.id}">${esc(t('edit'))}</button>
+          <button class="btn ghost small" data-act="toggle" data-id="${task.id}" data-v="${task.active ? '0' : '1'}">${esc(task.active ? t('hide') : t('show'))}</button>
+          <button class="btn bad small" data-act="deleteTask" data-id="${task.id}">${esc(t('del'))}</button></div></div>`).join('')
+      : empty('inbox', t('noTasks'));
+    return `<div style="margin-top:12px">${form}</div><div class="section">${esc(t('allTasks'))}<small>${S.admin.tasks.length}</small></div><div class="stack">${list}</div>`;
+  }
+
+  function viewAdminMembers() {
+    const q = S.memberQuery.trim().toLowerCase().replace(/^@/, '');
+    const list = S.admin.members.filter((m) => !q || (m.first_name || '').toLowerCase().includes(q) || (m.username || '').toLowerCase().includes(q));
+    const cards = list.length ? list.map((m) => `<div class="card">
+        <div class="row-start"><span class="avatar sm">${esc(initials(m.first_name))}</span>
+          <div class="grow"><div class="ellipsis" style="font-weight:700">${esc(m.first_name)}</div>
+            <div class="muted">${m.username ? '@' + esc(m.username) : 'ID ' + esc(m.id)}</div></div>${lvlBadge(m.approved_count)}</div>
+        <div class="grid3"><div class="tile" style="box-shadow:none;background:var(--card-2)"><b>${fmt(m.points)}</b><span>${esc(t('unpaid'))}</span></div>
+          <div class="tile" style="box-shadow:none;background:var(--card-2)"><b>${fmt(m.approved_count)}</b><span>${esc(t('approvedCnt'))}</span></div>
+          <div class="tile" style="box-shadow:none;background:var(--card-2)"><b>${fmt(m.paid_total)}</b><span>${esc(t('paidTotal'))}</span></div></div>
+        <div class="meta"><span>${icon('users', 14)}${fmt(m.friends)} ${esc(t('friends'))}</span>
+          ${m.invited_by ? `<span>${icon('gift', 14)}${esc(t('invitedBy'))}: ${esc(m.invited_by)}</span>` : ''}</div>
+        ${m.points > 0 ? `<button class="btn lime small" data-act="pay" data-id="${m.id}" data-n="${m.points}" data-name="${esc(m.first_name)}">${esc(t('payBtn')(fmt(m.points)))}</button>` : ''}</div>`).join('')
+      : empty('users', t('noMembers'));
+    return `<div style="margin-top:12px"><input id="m-search" placeholder="${esc(t('searchPh'))}" value="${esc(S.memberQuery)}"></div>
+      <div class="section">${esc(t('membersTitle'))}<small>${list.length}</small></div><div class="stack">${cards}</div>`;
+  }
+
+  function viewAdminStats() {
+    const s = S.admin.stats;
+    if (!s) return '<div class="splash"><div class="spinner"></div></div>';
+    const tile = (k, v) => `<div class="tile"><b>${fmt(v)}</b><span>${esc(t(k))}</span></div>`;
+    const refs = S.admin.members.filter((m) => m.invited_by);
+    return `<div class="section">${esc(t('st_members'))}</div>
+      <div class="grid2">${tile('st_members', s.members)}${tile('st_members_7d', s.members_7d)}${tile('st_active', s.active_members)}${tile('st_refs', s.referrals)}</div>
+      <div class="section">${esc(t('a_tasks'))}</div>
+      <div class="grid2">${tile('st_tasks', s.tasks_active)}${tile('st_pending', s.subs_pending)}${tile('st_approved', s.subs_approved)}${tile('st_rejected', s.subs_rejected)}</div>
+      <div class="section">${esc(t('points'))}</div>
+      <div class="grid3">${tile('st_awarded', s.points_awarded)}${tile('st_unpaid', s.points_unpaid)}${tile('st_paid', s.points_paid)}</div>
+      <div class="section">${esc(t('refTreeTitle'))}<small>${refs.length}</small></div>
+      ${refs.length ? `<div class="card" style="gap:0">${refs.map((m) => `<div class="list-row">
+          <span class="avatar sm">${esc(initials(m.invited_by))}</span>
+          <div class="grow"><div class="ellipsis"><b>${esc(m.invited_by)}</b> → ${esc(m.first_name)}</div>
+          <div class="muted">${esc(fmtDate(m.created_at))}</div></div>${lvlBadge(m.approved_count)}</div>`).join('')}</div>`
+        : `<div class="card muted">${esc(t('noRefs'))}</div>`}`;
+  }
+
+  function viewAdminBroadcast() {
+    return `<div class="card" style="margin-top:12px"><div class="title">${esc(t('bcTitle'))}</div>
+        <div class="muted">${esc(t('bcLead'))}</div>
+        <textarea id="bc-text" rows="6" maxlength="3500" placeholder="${esc(t('bcPh'))}"></textarea>
+        <button class="btn block" data-act="broadcast">${icon('send', 18)}${esc(t('bcSend'))}</button></div>`;
+  }
+
+  // ---------- Pastki menyu ----------
+  function viewNav() {
+    const items = [['home', 'grid'], ['mine', 'check'], ['rating', 'trophy'], ['profile', 'user']];
+    if (S.isAdmin) items.push(['admin', 'shield']);
+    const pendingDot = S.isAdmin && S.admin.pending && (S.admin.pending.subs.length + S.admin.pending.suggestions.length) > 0;
+    return `<nav class="nav"><div class="nav-inner">${items.map(([k, ic]) => `<button data-act="tab" data-v="${k}" class="${S.tab === k ? 'on' : ''}" aria-label="${esc(t('nav_' + k))}">
+      ${icon(ic, 22)}<span>${esc(t('nav_' + k))}</span>${k === 'admin' && pendingDot ? '<i class="dot"></i>' : ''}</button>`).join('')}</div></nav>`;
+  }
+
+  // ======================= Chizish =======================
   function render() {
     document.documentElement.lang = S.lang;
-    const task = S.openTask != null ? S.tasks.find((x) => x.id === S.openTask) : null;
-    if (S.openTask != null && !task) S.openTask = null;
-
-    let body;
-    if (task) body = viewTask(task);
-    else if (S.tab === 'mine') body = viewMine();
-    else if (S.tab === 'admin' && S.isAdmin) body = viewAdmin();
-    else body = viewTasks();
-
-    $app.innerHTML = viewHeader() + (task ? '' : viewTabs()) + body;
-
-    if (tg.BackButton) {
-      if (task) tg.BackButton.show(); else tg.BackButton.hide();
+    let task = null;
+    if (S.page === 'task') {
+      task = S.tasks.find((x) => x.id === S.openTask) || null;
+      if (!task) S.page = null;
     }
+    let body;
+    if (S.page === 'task') body = viewTask(task);
+    else if (S.page === 'referral') body = viewReferral();
+    else if (S.page === 'suggest') body = viewSuggest();
+    else if (S.page === 'help') body = viewHelp();
+    else if (S.tab === 'mine') body = viewMine();
+    else if (S.tab === 'rating') body = viewRating();
+    else if (S.tab === 'profile') body = viewProfile();
+    else if (S.tab === 'admin' && S.isAdmin) body = viewAdmin();
+    else body = viewHome();
+
+    $app.className = S.page ? 'no-nav' : '';
+    $app.innerHTML = body + (S.page ? '' : viewNav());
+    if (tg.BackButton) { if (S.page) tg.BackButton.show(); else tg.BackButton.hide(); }
   }
 
-  // ---------- Hodisalar ----------
+  // ======================= Amallar =======================
   const val = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const taskForm = () => {
+    const f = (k) => val('n-' + k);
+    return {
+      title_uz: f('title_uz'), title_ru: f('title_ru'), desc_uz: f('desc_uz'), desc_ru: f('desc_ru'),
+      platform: f('platform'), points: Number(f('points')), slots: Number(f('slots')),
+    };
+  };
 
   const actions = {
     async tab(el) {
-      S.tab = el.dataset.v; S.openTask = null;
-      render();
-      if (S.tab === 'admin') await loadAdmin(); else await loadTasks();
+      S.tab = el.dataset.v; S.page = null; S.editTaskId = null;
+      render(); window.scrollTo(0, 0);
+      await (loaders[S.tab] || loadTasks)();
       render();
     },
     lang(el) {
@@ -286,61 +680,135 @@
       render();
       api('setLang', { lang: S.lang }).catch(() => {});
     },
-    open(el) {
-      S.openTask = Number(el.dataset.id);
-      render();
-      window.scrollTo(0, 0);
+    filter(el) { S.filter = el.dataset.v; render(); },
+    mineFilter(el) { S.mineFilter = el.dataset.v; render(); },
+    open(el) { S.openTask = Number(el.dataset.id); S.page = 'task'; render(); window.scrollTo(0, 0); },
+    async page(el) {
+      S.page = el.dataset.v; render(); window.scrollTo(0, 0);
+      if (S.page === 'suggest') { S.suggestions = await api('suggestions'); render(); }
+      if (S.page === 'referral' && !S.profile) { S.profile = await api('profile'); render(); }
     },
     link(el) {
       const url = el.dataset.url || '';
       if (!/^https?:\/\//i.test(url)) return;
       if (tg.openLink) tg.openLink(url); else window.open(url, '_blank', 'noopener');
     },
+    contact() { if (S.adminUsername && tg.openTelegramLink) tg.openTelegramLink('https://t.me/' + encodeURIComponent(S.adminUsername)); },
+    async copyRef() {
+      const link = refLink();
+      try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch (_) {
+        const box = document.getElementById('ref-link');
+        if (box) { const r = document.createRange(); r.selectNodeContents(box); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      }
+    },
+    shareRef() {
+      const link = refLink();
+      const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(t('shareText'))}`;
+      if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank', 'noopener');
+    },
     async submit() {
       await api('submit', { taskId: S.openTask, url: val('f-url'), comment: val('f-comment') });
-      toast(t('sent'));
-      await loadTasks();
-      render();
+      haptic('success'); toast(t('sent'));
+      await loadTasks(); render();
+    },
+    async suggest() {
+      await api('suggest', { title: val('s-title'), details: val('s-details') });
+      haptic('success'); toast(t('suggSent'));
+      S.suggestions = await api('suggestions'); render();
+    },
+    // --- admin ---
+    async adminSec(el) {
+      S.adminSec = el.dataset.v; S.editTaskId = null; render();
+      await loadAdminSec(); render();
     },
     async review(el) {
       const ok = el.dataset.ok === '1';
       await api('review', { id: Number(el.dataset.id), approve: ok, note: val('note-' + el.dataset.id) });
-      toast(ok ? t('approved') : t('rejected'));
-      await loadAdmin();
-      render();
+      haptic('success'); toast(ok ? t('approved') : t('rejected'));
+      await loadAdminSec(); render();
+    },
+    async reviewSugg(el) {
+      const ok = el.dataset.ok === '1';
+      await api('reviewSuggestion', { id: Number(el.dataset.id), accept: ok, note: val('snote-' + el.dataset.id) });
+      toast(ok ? t('accepted') : t('rejected'));
+      await loadAdminSec(); render();
     },
     async create() {
-      const f = (k) => val('n-' + k);
-      await api('createTask', {
-        title_uz: f('title_uz'), title_ru: f('title_ru'), desc_uz: f('desc_uz'), desc_ru: f('desc_ru'),
-        platform: f('platform'), points: Number(f('points')), slots: Number(f('slots')),
-      });
-      toast(t('created'));
-      await Promise.all([loadAdmin(), loadTasks()]);
-      render();
+      await api('createTask', taskForm());
+      haptic('success'); toast(t('created'));
+      await Promise.all([loadAdminSec(), loadTasks()]); render();
+    },
+    editTask(el) {
+      S.editTaskId = Number(el.dataset.id); render();
+      const f = document.getElementById('task-form'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth' });
+    },
+    cancelEdit() { S.editTaskId = null; render(); },
+    async saveTask() {
+      await api('updateTask', Object.assign({ id: S.editTaskId }, taskForm()));
+      toast(t('saved')); S.editTaskId = null;
+      await Promise.all([loadAdminSec(), loadTasks()]); render();
+    },
+    async deleteTask(el) {
+      if (!(await confirmDlg(t('confirmDelete')))) return;
+      await api('deleteTask', { id: Number(el.dataset.id) });
+      toast(t('deleted'));
+      await Promise.all([loadAdminSec(), loadTasks()]); render();
     },
     async toggle(el) {
       await api('toggleTask', { id: Number(el.dataset.id), active: el.dataset.v === '1' });
-      await Promise.all([loadAdmin(), loadTasks()]);
-      render();
+      await Promise.all([loadAdminSec(), loadTasks()]); render();
+    },
+    async pay(el) {
+      if (!(await confirmDlg(t('confirmPay')(el.dataset.n, el.dataset.name)))) return;
+      await api('payMember', { id: Number(el.dataset.id) });
+      haptic('success'); toast(t('paidOk'));
+      await loadAdminSec(); render();
+    },
+    async broadcast() {
+      const text = val('bc-text').trim();
+      if (!text) { toast(t('err_FIELDS'), true); return; }
+      if (!(await confirmDlg(t('bcConfirm')))) return;
+      const r = await api('broadcast', { text });
+      toast(t('bcDone')(r.sent, r.total));
+      const box = document.getElementById('bc-text'); if (box) box.value = '';
     },
   };
 
   $app.addEventListener('click', async (ev) => {
     const el = ev.target.closest('[data-act]');
-    if (!el || !actions[el.dataset.act]) return;
-    if (el.disabled) return;
+    if (!el || !actions[el.dataset.act] || el.disabled) return;
     el.disabled = true;
     try {
       await actions[el.dataset.act](el);
     } catch (e) {
+      haptic('error');
       toast(errText(e), true);
     } finally {
       if (document.body.contains(el)) el.disabled = false;
     }
   });
 
-  // ---------- Ishga tushirish ----------
+  // Frilanserlar qidiruvi: faqat ro'yxatni qayta chizamiz, kursor joyida qoladi
+  $app.addEventListener('input', (ev) => {
+    if (ev.target.id !== 'm-search') return;
+    S.memberQuery = ev.target.value;
+    const pos = ev.target.selectionStart;
+    render();
+    const inp = document.getElementById('m-search');
+    if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (_) { /* yo'q */ } }
+  });
+
+  // ======================= Ishga tushirish =======================
+  function applyTheme() {
+    const dark = tg && tg.colorScheme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try {
+      const bg = dark ? '#0B1020' : '#F4F5F9';
+      if (tg.setHeaderColor) tg.setHeaderColor(bg);
+      if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
+    } catch (_) { /* eski versiya */ }
+  }
+
   async function init() {
     if (!tg || !tg.initData) {
       const ru = (navigator.language || '').toLowerCase().startsWith('ru');
@@ -349,15 +817,25 @@
     }
     tg.ready();
     tg.expand();
-    if (tg.BackButton) tg.BackButton.onClick(() => { S.openTask = null; render(); });
+    applyTheme();
+    if (tg.onEvent) tg.onEvent('themeChanged', applyTheme);
+    if (tg.BackButton) {
+      tg.BackButton.onClick(() => { S.page = null; render(); window.scrollTo(0, 0); });
+    }
 
     try {
       const me = await api('me');
+      S.me = me.user;
       S.lang = me.user.lang === 'ru' ? 'ru' : 'uz';
       S.isAdmin = !!me.isAdmin;
-      S.points = me.user.points;
+      S.botUsername = me.botUsername || '';
+      S.adminUsername = me.adminUsername || '';
       await loadTasks();
       render();
+      if (S.isAdmin) {
+        S.admin.pending = await api('adminPending').catch(() => null);
+        render();
+      }
     } catch (e) {
       $app.innerHTML = `<div class="empty">${esc(errText(e))}</div>`;
     }

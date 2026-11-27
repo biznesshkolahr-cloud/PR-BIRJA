@@ -66,6 +66,17 @@ Botga `/start` yozing → **Ilovani ochish** → **Admin** bo'limi → birinchi 
 4. Tasdiqlansa ball qo'shiladi. Rad etilsa, frilanser havolani tuzatib qayta yuborishi mumkin.
 5. Ballarni pulga o'zingiz qo'lda almashtirasiz (sinov bosqichida avtomatik to'lov yo'q).
 
+## 1-yangilanish (dizayn va yangi bo'limlar)
+Yangi bo'limlar: pastki menyu, balans kartasi, platforma filtrlari, **Reyting**, **Profil va daraja** (Bronza / Kumush +5% / Oltin +10%), **Referal** (do'st ballaridan 5%), **Mening takliflarim**, **Qoidalar va yordam**.
+Admin bo'limi: **Tekshiruv** (havolalar va takliflar), **Topshiriqlar** (tahrirlash, o'chirish), **Frilanserlar** (ballni "to'landi" deb belgilash), **Statistika** (referallar ro'yxati bilan), **E'lon**.
+
+O'rnatish:
+1. Supabase → **SQL Editor** → `update-1.sql` ni to'liq joylab **Run** bosing (`schema.sql` ni qayta ishga tushirish shart emas).
+2. GitHub → **Add file → Upload files** → barcha fayl va papkalarni (`vercel.json` bilan birga) qayta sudrab tashlang → **Commit changes**.
+3. Vercel o'zi yangilanadi (1–2 daqiqa). Ilovani yopib, qayta oching.
+
+Yangi o'rnatishda: avval `schema.sql`, keyin `update-1.sql`.
+
 ## Muammolar
 - **"Kirishda xato"**: `BOT_TOKEN` noto'g'ri yoki ilova bot orqali emas, oddiy brauzerda ochilgan.
 - **"Xatolik yuz berdi"**: `SUPABASE_URL` yoki `SUPABASE_SERVICE_KEY` noto'g'ri, yoki `schema.sql` ishga tushirilmagan. Vercel → **Logs** bo'limida sababi yoziladi.
