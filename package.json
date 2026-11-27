@@ -1,0 +1,9 @@
+{
+  "name": "pr-birja",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PR Birja — Telegram Mini App (sinov versiyasi)",
+  "engines": {
+    "node": ">=20"
+  }
+}
