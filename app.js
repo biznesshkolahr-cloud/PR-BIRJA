@@ -9,7 +9,7 @@
   const I18N = {
     uz: {
       hello: 'Salom', points: 'ball',
-      nav_home: 'Topshiriqlar', nav_mine: 'Ishlarim', nav_rating: 'Reyting', nav_profile: 'Profil', nav_admin: 'Admin',
+      nav_home: 'Asosiy', nav_mine: 'Ishlarim', nav_rating: 'Reyting', nav_profile: 'Profil', nav_admin: 'Admin',
       balance: 'Balansingiz', paidTotal: 'To‘langan', approvedCnt: 'Tasdiqlangan', pendingCnt: 'Tekshiruvda',
       all: 'Hammasi', newTasks: 'Yangi topshiriqlar', noTasks: 'Hozircha topshiriq yo‘q', noTasksFilter: 'Bu bo‘limda topshiriq yo‘q',
       slots: 'joy', back: 'Orqaga',
@@ -36,7 +36,7 @@
       refTitle: 'Do‘stlarni taklif qilish', refLead: 'Havolangizni ulashing. Do‘stingiz shu havola orqali qo‘shilsa, uning har bir tasdiqlangan ishidan 5% ball sizga yoziladi.',
       yourLinkRef: 'Sizning havolangiz', copy: 'Nusxalash', copied: 'Nusxalandi', share: 'Ulashish',
       friendsCnt: 'Do‘stlar', refEarned: 'Do‘stlardan ball', myFriends: 'Mening do‘stlarim', noFriends: 'Hali hech kim qo‘shilmagan',
-      shareText: 'PR Birja: maqola yozib, ball to‘plang! Mening havolam orqali qo‘shiling:', joined: 'qo‘shilgan',
+      shareText: 'Muller.uz: maqola yozib, ball to‘plang! Mening havolam orqali qo‘shiling:', joined: 'qo‘shilgan',
       // Takliflar
       suggTitle: 'Mening takliflarim', suggLead: 'Maqola mavzusi, yangi platforma yoki ilovani yaxshilash bo‘yicha g‘oyangizni yuboring.',
       suggName: 'Taklif mavzusi', suggDetails: 'Batafsil (ixtiyoriy)', suggSend: 'Taklif yuborish', suggSent: 'Taklif yuborildi',
@@ -127,7 +127,7 @@
     },
     ru: {
       hello: 'Привет', points: 'баллов',
-      nav_home: 'Задания', nav_mine: 'Мои работы', nav_rating: 'Рейтинг', nav_profile: 'Профиль', nav_admin: 'Админ',
+      nav_home: 'Главная', nav_mine: 'Мои работы', nav_rating: 'Рейтинг', nav_profile: 'Профиль', nav_admin: 'Админ',
       balance: 'Ваш баланс', paidTotal: 'Выплачено', approvedCnt: 'Принято', pendingCnt: 'На проверке',
       all: 'Все', newTasks: 'Новые задания', noTasks: 'Пока заданий нет', noTasksFilter: 'В этом разделе заданий нет',
       slots: 'мест', back: 'Назад',
@@ -151,7 +151,7 @@
       refTitle: 'Пригласить друзей', refLead: 'Поделитесь ссылкой. Если друг присоединится по ней, вы будете получать 5% баллов за каждую его принятую работу.',
       yourLinkRef: 'Ваша ссылка', copy: 'Копировать', copied: 'Скопировано', share: 'Поделиться',
       friendsCnt: 'Друзья', refEarned: 'Баллы от друзей', myFriends: 'Мои друзья', noFriends: 'Пока никто не присоединился',
-      shareText: 'PR Birja: пишите статьи и получайте баллы! Присоединяйтесь по моей ссылке:', joined: 'присоединился',
+      shareText: 'Muller.uz: пишите статьи и получайте баллы! Присоединяйтесь по моей ссылке:', joined: 'присоединился',
       suggTitle: 'Мои предложения', suggLead: 'Отправьте идею: тему статьи, новую площадку или улучшение приложения.',
       suggName: 'Тема предложения', suggDetails: 'Подробнее (необязательно)', suggSend: 'Отправить предложение', suggSent: 'Предложение отправлено',
       noSugg: 'Вы ещё не отправляли предложений', mySugg: 'Отправленные предложения',
@@ -263,6 +263,12 @@
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
   };
+  // Muller.uz logotipi (A variant, yangi binafsha ranglarda)
+  const logoMark = (cls) => `<span class="logo-mark ${cls || ''}" role="img" aria-label="Muller.uz"><svg viewBox="0 0 512 512" aria-hidden="true">
+    <defs><linearGradient id="lg-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></linearGradient></defs>
+    <rect width="512" height="512" fill="url(#lg-m)"/>
+    <polyline points="116,350 116,166 224,290 332,166 332,350" fill="none" stroke="#FFFFFF" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="398" cy="350" r="31" fill="#DDD6FE"/></svg></span>`;
   const icon = (name, size) => `<svg width="${size || 20}" height="${size || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
 
   // ======================= Holat =======================
@@ -391,10 +397,10 @@
     if (S.filter !== 'all' && !platforms.includes(S.filter)) S.filter = 'all';
     const list = S.filter === 'all' ? S.tasks : S.tasks.filter((x) => x.platform === S.filter);
 
-    const head = `<header class="top"><div class="top-left">
-        <span class="hello">${esc(t('hello'))}, ${esc(me.first_name || '')} 👋</span>
-        <h1 class="page-title">PR Birja</h1></div>
-        <div class="row-start">${lvlBadge(me.approved_count)}${viewLang()}</div></header>`;
+    const head = `<header class="top"><div class="brand">${logoMark()}
+        <div class="top-left"><span class="brand-name">Muller<span>.uz</span></span>
+        <span class="brand-sub">${esc(t('hello'))}, ${esc(me.first_name || '')}</span></div></div>
+        <div class="row-start" style="gap:8px">${lvlBadge(me.approved_count)}${viewLang()}</div></header>`;
 
     const hero = `<div class="hero">
         <span class="hero-label">${esc(t('balance'))}</span>
@@ -628,7 +634,7 @@
     const save = s.pro_month > 0 && s.pro_year > 0 ? Math.round((1 - s.pro_year / (s.pro_month * 12)) * 100) : 0;
     const plan = (key, price, per, extra) => `<button class="card plan" data-act="order" data-kind="pro" data-plan="${key}" ${pending ? 'disabled' : ''}>
         <div class="row"><b style="font-size:16px">${esc(t(key === 'year' ? 'planYear' : 'planMonth'))}</b>${extra ? `<span class="badge approved">${esc(extra)}</span>` : ''}</div>
-        <div><span class="price">${fmt(price)}</span> <span class="muted">${esc(t('som'))} ${esc(per)}</span></div></button>`;
+        <div class="price">${fmt(price)}</div><div class="muted">${esc(t('som'))} ${esc(per)}</div></button>`;
     return `<div class="stack">
       <div class="hero pro-hero">
         <span class="row-start" style="position:relative;z-index:1;gap:8px">${icon('crown', 22)}<b style="font-size:20px">Muller Pro</b></span>
@@ -1132,25 +1138,23 @@
 
   // ======================= Ishga tushirish =======================
   function applyTheme() {
-    const dark = tg && tg.colorScheme === 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = 'dark';
     try {
-      const bg = dark ? '#0B1020' : '#F4F5F9';
-      if (tg.setHeaderColor) tg.setHeaderColor(bg);
-      if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
+      if (tg.setHeaderColor) tg.setHeaderColor('#07060D');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#07060D');
+      if (tg.setBottomBarColor) tg.setBottomBarColor('#07060D');
     } catch (_) { /* eski versiya */ }
   }
 
   async function init() {
     if (!tg || !tg.initData) {
       const ru = (navigator.language || '').toLowerCase().startsWith('ru');
-      $app.innerHTML = `<div class="empty">${esc(ru ? I18N.ru.openInTg : I18N.uz.openInTg)}</div>`;
+      $app.innerHTML = `<div class="splash">${logoMark()}<div class="brand-name">Muller<span>.uz</span></div><div class="muted">${esc(ru ? I18N.ru.openInTg : I18N.uz.openInTg)}</div></div>`;
       return;
     }
     tg.ready();
     tg.expand();
     applyTheme();
-    if (tg.onEvent) tg.onEvent('themeChanged', applyTheme);
     if (tg.BackButton) {
       tg.BackButton.onClick(() => { S.page = null; render(); window.scrollTo(0, 0); });
     }
