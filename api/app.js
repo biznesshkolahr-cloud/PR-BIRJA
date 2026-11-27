@@ -54,6 +54,8 @@ const MSG = {
 };
 const msgFor = (lang) => MSG[lang] || MSG.uz;
 
+let APP_URL = '';
+
 const ME_FIELDS = 'id,first_name,username,lang,points,paid_total,approved_count,ref_earned,ref_by,pro_until,created_at';
 
 const isPro = (m) => !!(m && m.pro_until && new Date(m.pro_until) > new Date());
@@ -286,6 +288,21 @@ async function handle(action, body, tgUser, isAdmin) {
 
     case 'createTask': {
       const [row] = await sb('tasks', { method: 'POST', body: taskFields(body), prefer: 'return=representation' });
+      if (body.notify === true) {
+        const members = await sb('members?select=id,lang&limit=5000');
+        let notified = 0;
+        for (const m of members) {
+          if (String(m.id) === adminId) continue;
+          const ru = m.lang === 'ru';
+          const text = ru
+            ? `🆕 Новое задание: ${row.title_ru}\n${row.platform ? row.platform + ' · ' : ''}+${row.points} баллов · мест: ${row.slots}`
+            : `🆕 Yangi topshiriq: ${row.title_uz}\n${row.platform ? row.platform + ' · ' : ''}+${row.points} ball · ${row.slots} ta joy`;
+          const extra = APP_URL ? { reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: APP_URL } }]] } } : {};
+          if (await tgSend(m.id, text, extra)) notified += 1;
+          await sleep(40);
+        }
+        return { ...row, notified };
+      }
       return row;
     }
 
@@ -421,6 +438,8 @@ module.exports = async (req, res) => {
 
   const adminId = String(process.env.ADMIN_ID || '').trim();
   const isAdmin = adminId !== '' && adminId === String(tgUser.id);
+  const host = (req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || '';
+  APP_URL = /^[a-z0-9.-]+$/i.test(host) ? `https://${host}` : '';
 
   try {
     const data = await handle(String(body.action || ''), body, tgUser, isAdmin);

@@ -92,3 +92,15 @@ O'rnatish:
 - **"Xatolik yuz berdi"**: `SUPABASE_URL` yoki `SUPABASE_SERVICE_KEY` noto'g'ri, yoki `schema.sql` ishga tushirilmagan. Vercel → **Logs** bo'limida sababi yoziladi.
 - **Admin bo'limi ko'rinmaydi**: `ADMIN_ID` to'g'ri yozilganini tekshiring va **Redeploy** qiling.
 - Env qiymatlarni o'zgartirgandan keyin har doim **Redeploy** qilish kerak.
+
+## 5-versiya (musiqa, animatsiyalar, ogohlantirishlar)
+- `music/muller-music.m4a` — fon musiqasi. Ruxsat bo'lsa darhol, aks holda birinchi teginishda yoqiladi; tepadagi tugma bilan o'chiriladi va tanlov eslab qolinadi.
+- Bo'limlar almashganda silliq paydo bo'lish va soya effekti; balans halqasi "nafas oladi"; Pro banneri yaltiraydi.
+- Bosh sahifada ogohlantirishlar: rad etilgan ishlar, yangi topshiriqlar, tekshiruvdagilar, Pro tugashi, username yo'qligi, admin uchun kutayotgan ishlar.
+- Yangi topshiriq qo'shilganda "Barcha frilanserlarga xabar yuborish" belgisi.
+- Shriftlar ingichkalashtirildi (Light/Regular matnlar uchun).
+Bazaga o'zgarish yo'q — faqat GitHub'ga yuklash kifoya.
+
+## 6-versiya
+- Botga kirganda logo intro (taxminan 2,5 soniya, bosilsa o'tkazib yuboriladi).
+- Fon musiqasi almashtirildi: `music/muller-music.m4a`.

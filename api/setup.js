@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
     allowed_updates: ['message'],
   });
   const menu = await tgCall('setChatMenuButton', {
-    menu_button: { type: 'web_app', text: 'PR Birja', web_app: { url: appUrl } },
+    menu_button: { type: 'web_app', text: 'Muller.uz', web_app: { url: appUrl } },
   });
   const commands = await tgCall('setMyCommands', {
     commands: [

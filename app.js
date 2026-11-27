@@ -116,6 +116,21 @@
       err_PHONE: 'Telefon raqamini to‘g‘ri kiriting', err_ORDER_EXISTS: 'Bu bo‘yicha arizangiz allaqachon bor',
       err_FREE: 'Bu mahsulot bepul — shunchaki oching', err_OWNED: 'Bu mahsulot sizda allaqachon bor',
       err_HAS_ORDERS: 'Bu mahsulotga arizalar bor. O‘chirib bo‘lmaydi, yashiring.', err_NOT_FOUND: 'Topilmadi',
+      music: 'Fon musiqasi', musicOn: 'Musiqa yoqildi', musicOff: 'Musiqa o‘chirildi',
+      n_music: ['Fon musiqasini yoqing', 'Yengil musiqa — tepadagi tugma orqali'], n_musicBtn: 'Yoqish',
+      n_rejected: (n) => [`${n} ta ishingiz rad etildi`, 'Admin izohini o‘qing va qayta yuboring'],
+      n_pending: (n) => [`${n} ta ish tekshiruvda`, 'Natija bot orqali keladi'],
+      n_new: (n) => [`${n} ta yangi topshiriq!`, 'Joylar tugamasidan oling'],
+      n_proEnd: (d) => [`Pro ${d} kundan keyin tugaydi`, 'Imtiyozlarni yo‘qotmaslik uchun uzaytiring'],
+      n_noUser: ['Telegram username o‘rnating', 'Admin siz bilan bog‘lana olishi uchun kerak'],
+      n_admin: (a, b) => [`Admin: ${a} ta ish va ${b} ta ariza kutmoqda`, 'Ko‘rib chiqish uchun bosing'],
+      n_noTasks: ['Hozircha yangi topshiriq yo‘q', 'Yangi topshiriq chiqsa, bot xabar beradi'],
+      go: 'O‘tish', newBadge: 'YANGI',
+      hintUrl: 'Havola https:// bilan boshlanishi kerak', hintPhone: 'Raqamni to‘liq kiriting, masalan +998 90 123 45 67',
+      confirmReject: 'Ishni rad etasizmi? Frilanserga izohingiz yuboriladi.', confirmCancel: 'Arizani bekor qilasizmi?',
+      confirmSubmit: 'Havolani yuborasizmi? Tekshiruvga ketadi.',
+      notifyAll: 'Barcha frilanserlarga bot orqali xabar yuborish', notified: (n) => `Topshiriq qo‘shildi, ${n} ta odamga xabar ketdi`,
+      offline: 'Internet aloqasi yo‘q', online: 'Aloqa tiklandi',
       openInTg: 'Bu ilovani Telegram bot orqali oching.',
       err_BAD_URL: 'Havola https:// bilan boshlanishi kerak', err_SLOTS_FULL: 'Joylar tugagan',
       err_ALREADY: 'Siz bu topshiriqqa allaqachon yuborgansiz', err_INACTIVE: 'Topshiriq yopilgan',
@@ -226,6 +241,21 @@
       err_PHONE: 'Введите корректный номер телефона', err_ORDER_EXISTS: 'У вас уже есть заявка на это',
       err_FREE: 'Этот товар бесплатный — просто откройте', err_OWNED: 'Этот товар у вас уже есть',
       err_HAS_ORDERS: 'По товару есть заявки. Удалить нельзя — скройте его.', err_NOT_FOUND: 'Не найдено',
+      music: 'Фоновая музыка', musicOn: 'Музыка включена', musicOff: 'Музыка выключена',
+      n_music: ['Включите фоновую музыку', 'Лёгкая музыка — кнопка вверху'], n_musicBtn: 'Включить',
+      n_rejected: (n) => [`Отклонено работ: ${n}`, 'Прочитайте комментарий и отправьте снова'],
+      n_pending: (n) => [`На проверке: ${n}`, 'Результат придёт через бота'],
+      n_new: (n) => [`Новых заданий: ${n}!`, 'Успейте, пока есть места'],
+      n_proEnd: (d) => [`Pro закончится через ${d} дн.`, 'Продлите, чтобы не потерять привилегии'],
+      n_noUser: ['Установите username в Telegram', 'Чтобы админ мог с вами связаться'],
+      n_admin: (a, b) => [`Админ: ждут ${a} работ и ${b} заявок`, 'Нажмите, чтобы проверить'],
+      n_noTasks: ['Новых заданий пока нет', 'Бот сообщит, когда появятся'],
+      go: 'Перейти', newBadge: 'НОВОЕ',
+      hintUrl: 'Ссылка должна начинаться с https://', hintPhone: 'Введите номер полностью, например +998 90 123 45 67',
+      confirmReject: 'Отклонить работу? Фрилансер получит ваш комментарий.', confirmCancel: 'Отменить заявку?',
+      confirmSubmit: 'Отправить ссылку на проверку?',
+      notifyAll: 'Отправить уведомление всем фрилансерам через бота', notified: (n) => `Задание добавлено, уведомлено: ${n}`,
+      offline: 'Нет подключения к интернету', online: 'Подключение восстановлено',
       openInTg: 'Откройте это приложение через Telegram-бота.',
       err_BAD_URL: 'Ссылка должна начинаться с https://', err_SLOTS_FULL: 'Места закончились',
       err_ALREADY: 'Вы уже отправили работу по этому заданию', err_INACTIVE: 'Задание закрыто',
@@ -262,6 +292,11 @@
     crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   };
   // Muller.uz logotipi (A variant, yangi binafsha ranglarda)
   const logoMark = (cls) => `<span class="logo-mark ${cls || ''}" role="img" aria-label="Muller.uz"><svg viewBox="0 0 512 512" aria-hidden="true">
@@ -279,6 +314,7 @@
     adminSec: 'review', admin: { pending: null, tasks: [], members: [], stats: null, orders: null, products: [], settings: null },
     editTaskId: null, editProductId: null, memberQuery: '',
     marketSec: 'pro', market: null, orderDraft: null,
+    dismissed: {}, lastRoute: '', seenTaskId: 0, newTaskIds: new Set(),
   };
   const isProMe = () => !!(S.me && S.me.pro_until && new Date(S.me.pro_until) > new Date());
   const money = (n) => `${fmt(n)} ${t('som')}`;
@@ -310,9 +346,60 @@
     return `<span class="lvl ${l.key}">${icon('star', 13)}${esc(t('lvl_' + l.key))}</span>`;
   };
 
-  function toast(msg, isErr) {
-    $toast.textContent = msg;
-    $toast.className = 'show' + (isErr ? ' err' : '');
+  const store = {
+    get(k) { try { return window.localStorage.getItem('muller_' + k); } catch (_) { return null; } },
+    set(k, v) { try { window.localStorage.setItem('muller_' + k, v); } catch (_) { /* yo'q */ } },
+  };
+
+  // ======================= Fon musiqasi =======================
+  const Music = {
+    audio: null, on: false, wanted: false, fadeT: null,
+    ensure() {
+      if (this.audio) return this.audio;
+      const a = new Audio('/music/muller-music.m4a');
+      a.loop = true; a.preload = 'none'; a.volume = 0;
+      this.audio = a;
+      return a;
+    },
+    fadeTo(target, ms, done) {
+      const a = this.audio; if (!a) return;
+      clearInterval(this.fadeT);
+      const start = a.volume; const steps = Math.max(1, Math.round(ms / 50)); let i = 0;
+      this.fadeT = setInterval(() => {
+        i += 1; a.volume = Math.max(0, Math.min(1, start + (target - start) * (i / steps)));
+        if (i >= steps) { clearInterval(this.fadeT); if (done) done(); }
+      }, 50);
+    },
+    async play() {
+      const a = this.ensure();
+      try { await a.play(); this.on = true; this.fadeTo(0.32, 1500); } catch (_) { this.on = false; }
+      updateMusicBtn();
+    },
+    pause(keepWanted) {
+      if (!this.audio) return;
+      this.on = false; updateMusicBtn();
+      this.fadeTo(0, 500, () => this.audio && this.audio.pause());
+      if (!keepWanted) { this.wanted = false; store.set('music', 'off'); }
+    },
+    toggle() {
+      if (this.on) { this.pause(); toast(t('musicOff'), 'info'); } else {
+        this.wanted = true; store.set('music', 'on'); this.play(); toast(t('musicOn'), 'ok');
+      }
+    },
+  };
+  function updateMusicBtn() {
+    document.querySelectorAll('.music-btn').forEach((b) => {
+      b.classList.toggle('on', Music.on);
+      b.setAttribute('aria-pressed', Music.on ? 'true' : 'false');
+    });
+  }
+
+  function toast(msg, kind) {
+    const k = kind === true ? 'err' : (kind || 'ok');
+    const ic = k === 'err' ? 'alert' : k === 'info' ? 'bell' : 'check';
+    $toast.innerHTML = icon(ic, 18) + '<span></span>';
+    $toast.lastChild.textContent = msg;
+    $toast.className = 'show ' + k;
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { $toast.className = ''; }, 2600);
   }
@@ -344,6 +431,13 @@
   async function loadTasks() {
     const d = await api('tasks');
     S.tasks = d.tasks; S.subs = d.subs;
+    if (!S.seenTaskId) {
+      const seen = Number(store.get('seenTask') || 0);
+      S.newTaskIds = new Set(seen ? d.tasks.filter((x) => x.id > seen).map((x) => x.id) : []);
+      S.seenTaskId = seen || -1;
+      const maxId = d.tasks.reduce((m, x) => Math.max(m, x.id), seen);
+      if (maxId) store.set('seenTask', String(maxId));
+    }
     if (d.me) S.me = d.me;
   }
   const loaders = {
@@ -379,6 +473,10 @@
 
   // ======================= Ko'rinishlar =======================
   function viewLang() {
+    return `<div class="top-controls"><button class="music-btn ${Music.on ? 'on' : ''}" data-act="music" aria-label="${esc(t('music'))}" aria-pressed="${Music.on}">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span></button>${viewLangOnly()}</div>`;
+  }
+  function viewLangOnly() {
     return `<div class="lang" role="group" aria-label="Til / Язык">
       <button data-act="lang" data-v="uz" class="${S.lang === 'uz' ? 'on' : ''}">UZ</button>
       <button data-act="lang" data-v="ru" class="${S.lang === 'ru' ? 'on' : ''}">RU</button></div>`;
@@ -400,7 +498,7 @@
     const head = `<header class="top"><div class="brand">${logoMark()}
         <div class="top-left"><span class="brand-name">Muller<span>.uz</span></span>
         <span class="brand-sub">${esc(t('hello'))}, ${esc(me.first_name || '')}</span></div></div>
-        <div class="row-start" style="gap:8px">${lvlBadge(me.approved_count)}${viewLang()}</div></header>`;
+        ${viewLang()}</header>`;
 
     const hero = `<div class="hero">
         <span class="hero-label">${esc(t('balance'))}</span>
@@ -424,22 +522,55 @@
             <span class="points">+${fmt(task.points + bonus)} ${esc(t('points'))}</span></div>
           <div class="title">${esc(L(task, 'title'))}</div>
           <div class="row"><span class="meta"><span>${icon('users', 14)}${fmt(task.taken)}/${fmt(task.slots)} ${esc(t('slots'))}</span></span>
-            ${sub ? statusBadge(sub.status) : ''}</div></button>`;
+            ${sub ? statusBadge(sub.status) : (S.newTaskIds.has(task.id) ? `<span class="new-dot">${esc(t('newBadge'))}</span>` : '')}</div></button>`;
     }).join('')}</div>` : empty('inbox', S.tasks.length ? t('noTasksFilter') : t('noTasks'));
 
+    const notices = viewNotices(me);
     const banner = isProMe() ? '' : `<button class="card promo" data-act="goPro">
         <span class="menu-icon promo-icon">${icon('crown')}</span>
         <span class="menu-text"><b>${esc(t('bannerTitle'))}</b><span>${esc(t('bannerText'))}</span></span>
         <span class="chev">${icon('chev', 18)}</span></button>`;
 
-    return head + hero + (banner ? `<div style="margin-top:12px">${banner}</div>` : '') + chips
+    return head + hero + notices + (banner ? `<div style="margin-top:12px">${banner}</div>` : '') + chips
       + `<div class="section">${esc(t('newTasks'))}<small>${list.length}</small></div>` + cards;
+  }
+
+  // ---------- Ogohlantirishlar ----------
+  function notice(id, kind, ic, pair, act, actV) {
+    if (S.dismissed[id]) return '';
+    return `<div class="notice ${kind}" role="${kind === 'bad' || kind === 'warn' ? 'alert' : 'status'}">
+      <span class="n-ic">${icon(ic, 18)}</span>
+      <span class="n-text"><b>${esc(pair[0])}</b>${esc(pair[1])}</span>
+      ${act ? `<button class="n-go" data-act="${act}" data-v="${esc(actV || '')}">${esc(id === 'music' ? t('n_musicBtn') : t('go'))}</button>` : ''}
+      <button class="n-x" data-act="dismiss" data-v="${id}" aria-label="Yopish">${icon('x', 16)}</button></div>`;
+  }
+  function viewNotices(me) {
+    const out = [];
+    const rejected = S.subs.filter((x) => x.status === 'rejected').length;
+    const pending = S.subs.filter((x) => x.status === 'pending').length;
+    if (S.isAdmin && S.admin.pending && Array.isArray(S.admin.orders) && Array.isArray(S.admin.pending.subs)) {
+      const a = S.admin.pending.subs.length + S.admin.pending.suggestions.length;
+      const b = S.admin.orders.filter((o) => o.status === 'new').length;
+      if (a + b > 0) out.push(notice('admin', 'warn', 'shield', t('n_admin')(a, b), 'tab', 'admin'));
+    }
+    if (rejected) out.push(notice('rejected', 'bad', 'alert', t('n_rejected')(rejected), 'mineRejected'));
+    if (S.newTaskIds.size) out.push(notice('new', 'ok', 'sparkle', t('n_new')(S.newTaskIds.size)));
+    if (me.pro_until) {
+      const days = Math.ceil((new Date(me.pro_until) - new Date()) / 86400000);
+      if (days > 0 && days <= 5) out.push(notice('proEnd', 'warn', 'crown', t('n_proEnd')(days), 'goPro'));
+    }
+    if (pending) out.push(notice('pending', 'info', 'clock', t('n_pending')(pending), 'mineFilterGo', 'pending'));
+    if (!me.username) out.push(notice('noUser', 'warn', 'user', t('n_noUser')));
+    if (!S.tasks.length) out.push(notice('noTasks', 'info', 'bell', t('n_noTasks')));
+    if (!Music.on && store.get('musicHint') !== 'done') out.push(notice('music', 'info', 'music', t('n_music'), 'music'));
+    const shown = out.filter(Boolean).slice(0, 3);
+    return shown.length ? `<div class="notices">${shown.join('')}</div>` : '';
   }
 
   // ---------- Topshiriq sahifasi ----------
   function viewSubmitForm(label) {
     return `<div class="card"><div class="title">${esc(t('submitTitle'))}</div>
-        <label>${esc(t('linkLabel'))}<input id="f-url" type="url" inputmode="url" placeholder="https://"></label>
+        <label>${esc(t('linkLabel'))}<input id="f-url" type="url" inputmode="url" placeholder="https://"><span class="field-hint" id="h-url">${esc(t('hintUrl'))}</span></label>
         <label>${esc(t('commentLabel'))}<textarea id="f-comment" rows="2"></textarea></label>
         <button class="btn block" data-act="submit">${icon('send', 18)}${esc(label)}</button></div>`;
   }
@@ -684,7 +815,7 @@
         <h1 class="h1">${esc(t('orderTitle'))}</h1>
         <div class="row"><b>${esc(d.title)}</b><span class="price">${esc(money(d.amount))}</span></div>
         <div class="info-box">${icon('info', 16)}<span>${esc(t('orderLead'))}</span></div>
-        <label>${esc(t('phone'))}<input id="o-phone" type="tel" inputmode="tel" placeholder="${esc(t('phonePh'))}"></label>
+        <label>${esc(t('phone'))}<input id="o-phone" type="tel" inputmode="tel" placeholder="${esc(t('phonePh'))}"><span class="field-hint" id="h-phone">${esc(t('hintPhone'))}</span></label>
         <label>${esc(t('orderNote'))}<textarea id="o-note" rows="2" maxlength="500"></textarea></label>
         <button class="btn block" data-act="sendOrder">${icon('send', 18)}${esc(t('sendOrder'))}</button></div></div>`;
   }
@@ -693,7 +824,7 @@
   function viewAdmin() {
     const pend = S.admin.pending;
     const pendCount = pend ? pend.subs.length + pend.suggestions.length : 0;
-    const ordersNew = S.admin.orders ? S.admin.orders.filter((o) => o.status === 'new').length : 0;
+    const ordersNew = Array.isArray(S.admin.orders) ? S.admin.orders.filter((o) => o.status === 'new').length : 0;
     const secs = ['review', 'orders', 'tasks', 'products', 'members', 'stats', 'broadcast'];
     const badgeFor = (s) => (s === 'review' && pendCount ? pendCount : s === 'orders' && ordersNew ? ordersNew : 0);
     const seg = `<div class="seg">${secs.map((s) => `<button data-act="adminSec" data-v="${s}" class="${S.adminSec === s ? 'on' : ''}">${esc(t('a_' + s))}${badgeFor(s) ? `<span class="count">${badgeFor(s)}</span>` : ''}</button>`).join('')}</div>`;
@@ -809,7 +940,8 @@
           <label>${esc(t('slotsLabel'))}<input id="n-slots" type="number" min="1" inputmode="numeric" value="${esc(v.slots)}"></label></div>
         ${editing
           ? `<div class="btns"><button class="btn" data-act="saveTask">${esc(t('save'))}</button><button class="btn ghost" data-act="cancelEdit">${esc(t('cancel'))}</button></div>`
-          : `<button class="btn block" data-act="create">${esc(t('create'))}</button>`}</div>`;
+          : `<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);text-transform:none;letter-spacing:0"><input id="n-notify" type="checkbox" style="width:20px;height:20px" checked>${esc(t('notifyAll'))}</label>
+             <button class="btn block" data-act="create">${esc(t('create'))}</button>`}</div>`;
     const list = S.admin.tasks.length ? S.admin.tasks.map((task) => `<div class="card">
         <div class="row"><span class="title">${esc(L(task, 'title'))}</span><span class="points">+${fmt(task.points)}</span></div>
         <div class="meta">${task.platform ? `<span class="tag">${esc(task.platform)}</span>` : ''}
@@ -874,7 +1006,7 @@
     if (S.isAdmin) items.push(['admin', 'shield']);
     const pendingDot = S.isAdmin && (
       (S.admin.pending && (S.admin.pending.subs.length + S.admin.pending.suggestions.length) > 0)
-      || (S.admin.orders && S.admin.orders.some((o) => o.status === 'new')));
+      || (Array.isArray(S.admin.orders) && S.admin.orders.some((o) => o.status === 'new')));
     return `<nav class="nav"><div class="nav-inner">${items.map(([k, ic]) => `<button data-act="tab" data-v="${k}" class="${S.tab === k ? 'on' : ''}" aria-label="${esc(t('nav_' + k))}">
       ${icon(ic, 22)}<span>${esc(t('nav_' + k))}</span>${k === 'admin' && pendingDot ? '<i class="dot"></i>' : ''}</button>`).join('')}</div></nav>`;
   }
@@ -900,8 +1032,12 @@
     else if (S.tab === 'admin' && S.isAdmin) body = viewAdmin();
     else body = viewHome();
 
+    const route = [S.page || S.tab, S.page ? '' : (S.tab === 'admin' ? S.adminSec : S.tab === 'market' ? S.marketSec : '')].join(':');
+    const animate = route !== S.lastRoute;
+    S.lastRoute = route;
     $app.className = S.page ? 'no-nav' : '';
-    $app.innerHTML = body + (S.page ? '' : viewNav());
+    $app.innerHTML = `<div class="view${animate ? ' anim' : ''}">${body}</div>` + (S.page ? '' : viewNav());
+    if (animate) window.scrollTo({ top: 0, behavior: 'smooth' });
     if (tg.BackButton) { if (S.page) tg.BackButton.show(); else tg.BackButton.hide(); }
   }
 
@@ -926,12 +1062,26 @@
     };
   };
 
+  // Bo'lim almashganda: ma'lumot tez kelsa, bitta silliq animatsiya bilan chizamiz
+  async function go(loader) {
+    const p = Promise.resolve().then(loader);
+    const quick = await Promise.race([p.then(() => true, () => true), new Promise((r) => setTimeout(() => r(false), 260))]);
+    render();
+    if (!quick) { await p; render(); } else { await p; }
+  }
+
   const actions = {
+    music() { store.set('musicHint', 'done'); S.dismissed.music = true; Music.toggle(); render(); },
+    dismiss(el) {
+      S.dismissed[el.dataset.v] = true;
+      if (el.dataset.v === 'music') store.set('musicHint', 'done');
+      render();
+    },
+    async mineRejected() { S.mineFilter = 'rejected'; await actions.tab({ dataset: { v: 'mine' } }); },
+    async mineFilterGo(el) { S.mineFilter = el.dataset.v || 'all'; await actions.tab({ dataset: { v: 'mine' } }); },
     async tab(el) {
       S.tab = el.dataset.v; S.page = null; S.editTaskId = null;
-      render(); window.scrollTo(0, 0);
-      await (loaders[S.tab] || loadTasks)();
-      render();
+      await go(loaders[S.tab] || loadTasks);
     },
     lang(el) {
       S.lang = el.dataset.v === 'ru' ? 'ru' : 'uz';
@@ -942,15 +1092,16 @@
     mineFilter(el) { S.mineFilter = el.dataset.v; render(); },
     open(el) { S.openTask = Number(el.dataset.id); S.page = 'task'; render(); window.scrollTo(0, 0); },
     async page(el) {
-      S.page = el.dataset.v; render(); window.scrollTo(0, 0);
-      if (S.page === 'suggest') { S.suggestions = await api('suggestions'); render(); }
-      if (S.page === 'referral' && !S.profile) { S.profile = await api('profile'); render(); }
-      if (S.page === 'rating') { S.rating = await api('rating'); render(); }
+      S.page = el.dataset.v;
+      await go(async () => {
+        if (S.page === 'suggest') S.suggestions = await api('suggestions');
+        if (S.page === 'referral' && !S.profile) S.profile = await api('profile');
+        if (S.page === 'rating') S.rating = await api('rating');
+      });
     },
     async goPro() {
       S.tab = 'market'; S.marketSec = 'pro'; S.page = null;
-      render(); window.scrollTo(0, 0);
-      await loadMarket(); render();
+      await go(loadMarket);
     },
     async marketSec(el) {
       S.marketSec = el.dataset.v; render();
@@ -970,6 +1121,7 @@
     },
     async sendOrder() {
       const d = S.orderDraft;
+      if (val('o-phone').replace(/\D/g, '').length < 7) { const h = document.getElementById('h-phone'); if (h) h.classList.add('show'); toast(t('hintPhone'), 'err'); return; }
       await api('order', { kind: d.kind, plan: d.plan, productId: d.productId, phone: val('o-phone'), note: val('o-note') });
       haptic('success'); toast(t('orderOk'));
       S.orderDraft = null; S.page = null;
@@ -987,6 +1139,7 @@
       await loadAdminSec(); render();
     },
     async orderCancel(el) {
+      if (!(await confirmDlg(t('confirmCancel')))) return;
       await api('orderCancel', { id: Number(el.dataset.id), note: val('onote-' + el.dataset.id) });
       toast(t('canceledOk'));
       await loadAdminSec(); render();
@@ -1045,6 +1198,9 @@
       if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank', 'noopener');
     },
     async submit() {
+      const u = val('f-url').trim();
+      if (!/^https?:\/\/\S+\.\S+/i.test(u)) { const h = document.getElementById('h-url'); if (h) h.classList.add('show'); toast(t('hintUrl'), 'err'); return; }
+      if (!(await confirmDlg(t('confirmSubmit')))) return;
       await api('submit', { taskId: S.openTask, url: val('f-url'), comment: val('f-comment') });
       haptic('success'); toast(t('sent'));
       await loadTasks(); render();
@@ -1056,11 +1212,12 @@
     },
     // --- admin ---
     async adminSec(el) {
-      S.adminSec = el.dataset.v; S.editTaskId = null; render();
-      await loadAdminSec(); render();
+      S.adminSec = el.dataset.v; S.editTaskId = null; S.editProductId = null;
+      await go(loadAdminSec);
     },
     async review(el) {
       const ok = el.dataset.ok === '1';
+      if (!ok && !(await confirmDlg(t('confirmReject')))) return;
       await api('review', { id: Number(el.dataset.id), approve: ok, note: val('note-' + el.dataset.id) });
       haptic('success'); toast(ok ? t('approved') : t('rejected'));
       await loadAdminSec(); render();
@@ -1072,8 +1229,9 @@
       await loadAdminSec(); render();
     },
     async create() {
-      await api('createTask', taskForm());
-      haptic('success'); toast(t('created'));
+      const cb = document.getElementById('n-notify');
+      const r = await api('createTask', Object.assign(taskForm(), { notify: !!(cb && cb.checked) }));
+      haptic('success'); toast(r && r.notified != null ? t('notified')(r.notified) : t('created'));
       await Promise.all([loadAdminSec(), loadTasks()]); render();
     },
     editTask(el) {
@@ -1128,6 +1286,16 @@
 
   // Frilanserlar qidiruvi: faqat ro'yxatni qayta chizamiz, kursor joyida qoladi
   $app.addEventListener('input', (ev) => {
+    if (ev.target.id === 'f-url') {
+      const h = document.getElementById('h-url');
+      if (h) h.classList.toggle('show', ev.target.value.length > 4 && !/^https?:\/\//i.test(ev.target.value.trim()));
+      return;
+    }
+    if (ev.target.id === 'o-phone') {
+      const h = document.getElementById('h-phone');
+      if (h) h.classList.toggle('show', ev.target.value.length > 3 && ev.target.value.replace(/\D/g, '').length < 7);
+      return;
+    }
     if (ev.target.id !== 'm-search') return;
     S.memberQuery = ev.target.value;
     const pos = ev.target.selectionStart;
@@ -1146,15 +1314,45 @@
     } catch (_) { /* eski versiya */ }
   }
 
+  // ======================= Logo intro =======================
+  const Intro = {
+    el: document.getElementById('intro'),
+    start: Date.now(),
+    done: false,
+    hide() {
+      if (this.done || !this.el) return;
+      this.done = true;
+      this.el.classList.add('out');
+      setTimeout(() => { if (this.el && this.el.parentNode) this.el.parentNode.removeChild(this.el); }, 700);
+    },
+    async finish(minMs) {
+      const wait = Math.max(0, minMs - (Date.now() - this.start));
+      await new Promise((r) => setTimeout(r, wait));
+      this.hide();
+    },
+  };
+  if (Intro.el) Intro.el.addEventListener('click', () => Intro.hide());
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   async function init() {
     if (!tg || !tg.initData) {
       const ru = (navigator.language || '').toLowerCase().startsWith('ru');
       $app.innerHTML = `<div class="splash">${logoMark()}<div class="brand-name">Muller<span>.uz</span></div><div class="muted">${esc(ru ? I18N.ru.openInTg : I18N.uz.openInTg)}</div></div>`;
+      Intro.finish(2400);
       return;
     }
     tg.ready();
     tg.expand();
     applyTheme();
+    Music.wanted = store.get('music') !== 'off';
+    const resume = () => { if (Music.wanted && !Music.on) Music.play(); };
+    resume(); // ruxsat bo'lsa darhol, bo'lmasa birinchi teginishda boshlanadi
+    document.addEventListener('pointerdown', resume, { once: true, capture: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (Music.on) Music.pause(true); } else resume();
+    });
+    window.addEventListener('offline', () => toast(t('offline'), 'err'));
+    window.addEventListener('online', () => toast(t('online'), 'ok'));
     if (tg.BackButton) {
       tg.BackButton.onClick(() => { S.page = null; render(); window.scrollTo(0, 0); });
     }
@@ -1168,6 +1366,7 @@
       S.adminUsername = me.adminUsername || '';
       await loadTasks();
       render();
+      Intro.finish(reduceMotion ? 300 : 2600);
       if (S.isAdmin) {
         const r = await Promise.all([api('adminPending').catch(() => null), api('adminOrders').catch(() => null)]);
         S.admin.pending = r[0]; S.admin.orders = r[1];
@@ -1175,6 +1374,7 @@
       }
     } catch (e) {
       $app.innerHTML = `<div class="empty">${esc(errText(e))}</div>`;
+      Intro.finish(1200);
     }
   }
 

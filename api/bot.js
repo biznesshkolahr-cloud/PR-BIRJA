@@ -60,8 +60,8 @@ module.exports = async (req, res) => {
         await tgCall('sendMessage', {
           chat_id: msg.chat.id,
           text: ru
-            ? 'Добро пожаловать в PR Birja! Выполняйте задания, отправляйте ссылки и получайте баллы.'
-            : "PR Birja'ga xush kelibsiz! Topshiriqlarni bajaring, havolani yuboring va ball to'plang.",
+            ? 'Добро пожаловать в Muller.uz! Выполняйте задания, отправляйте ссылки и получайте баллы.'
+            : "Muller.uz'ga xush kelibsiz! Topshiriqlarni bajaring, havolani yuboring va ball to'plang.",
           reply_markup: {
             inline_keyboard: [[{ text: ru ? 'Открыть приложение' : 'Ilovani ochish', web_app: { url: appUrl } }]],
           },
